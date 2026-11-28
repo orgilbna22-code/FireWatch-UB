@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-haspopup="listbox"
               aria-expanded={isAudienceOpen}
               aria-label={isMn ? `${currentProfile.labelMn} — хэрэглэгчийн төрөл солих` : `${currentProfile.labelEn} — switch audience role`}
-              className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-[#0B124D]/6 hover:bg-[#0B124D]/12 text-[#0B124D] text-[10px] sm:text-[11px] font-semibold border border-black/[0.06] transition-colors whitespace-nowrap max-w-[96px] sm:max-w-none"
+              className="fw-hit flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-[#0B124D]/6 hover:bg-[#0B124D]/12 text-[#0B124D] text-[10px] sm:text-[11px] font-semibold border border-black/[0.06] transition-colors whitespace-nowrap max-w-[96px] sm:max-w-none"
             >
               <span aria-hidden="true" className="shrink-0">{currentProfile.icon}</span>
               <span className="truncate">{isMn ? currentProfile.labelMn : currentProfile.labelEn}</span>

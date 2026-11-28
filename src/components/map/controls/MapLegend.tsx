@@ -23,7 +23,7 @@ export const MapLegend: React.FC<Props> = ({ isMn, visible }) => {
     <section className="fw-panel px-3 py-2 text-xs w-[min(84vw,260px)]" aria-label={isMn ? 'Тайлбар' : 'Legend'}>
       <button
         type="button"
-        className="w-full flex items-center justify-between gap-2 fw-eyebrow !text-[var(--fw-text-2)]"
+        className="fw-hit w-full flex items-center justify-between gap-2 fw-eyebrow !text-[var(--fw-text-2)]"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >

@@ -1030,7 +1030,13 @@ async function start() {
     app.use(createPrecompressedStaticMiddleware(distDir));
     app.use(express.static(distDir, { index: false }));
     app.use((req, res, next) => {
-      if (req.path.startsWith('/api')) return next();
+      // Unknown API paths answer JSON, never the HTML app shell.
+      if (req.path === '/api' || req.path.startsWith('/api/')) {
+        return res.status(404).json({ error: 'Not found.' });
+      }
+      // A missing file (anything with an extension: /favicon.ico, /sitemap.xml, /x.js) is a real 404,
+      // not a 200 HTML page — otherwise crawlers and browsers cache the app shell as the file.
+      if (path.extname(req.path)) return res.status(404).type('text/plain').send('Not found');
       const indexHtml = path.join(distDir, 'index.html');
       if (existsSync(indexHtml)) {
         if (!sendPrecompressedStaticFile(req, res, indexHtml, '/index.html')) {

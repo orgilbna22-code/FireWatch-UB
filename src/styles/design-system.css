@@ -1490,3 +1490,15 @@ html:not(.dark) .text-\[\#72778A\]\/80 {
     margin-left: 0;
   }
 }
+
+/* Touch targets: small, dense controls keep their look but get a ≥44px invisible hit area on touch screens. */
+@media (pointer: coarse) {
+  .fw-hit {
+    position: relative;
+  }
+  .fw-hit::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+}

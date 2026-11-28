@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.1 — 2026-11-28 · Post-deploy audit
+
+Audit of the live Render site against the local build.
+
+### Fixed
+- **Soft 404s.** `/favicon.ico`, `/sitemap.xml` and any missing file (`/x.js`) returned the HTML app shell with status 200. Missing files now return a real 404; unknown `/api/*` paths return JSON `{"error":"Not found."}` instead of an HTML error page.
+- **Favicon and sitemap added** (`public/favicon.ico`, `public/sitemap.xml`; `robots.txt` now points to the sitemap).
+- **Console warning on every map load** (`Image "wood-pattern" could not be loaded`): the OpenFreeMap style references a sprite its own sprite sheet lacks. A `styleimagemissing` handler supplies a transparent pixel.
+- **Touch targets.** The backdrop-fire pill (Soft / Vivid / Off), the audience button, the legend toggle and the credits toggle were 15–25 px tall on phones. They keep their look but get a ≥44 px invisible hit area on touch screens (`.fw-hit`).
+
+### Still open (needs a push to Render)
+- Live weather on Render shows "unavailable" until commit `6d5824a` (browser fallback + server cooldown for Open-Meteo HTTP 429) is deployed.
+
 ## 2.2.0 — 2026-11-28 · "How far is help?"
 
 Walkthrough by persona → `ISSUES.md` (P0–P3), fixed in order. Every batch: `npm run lint` + `npm test` + `npm run build`; e2e at the end.

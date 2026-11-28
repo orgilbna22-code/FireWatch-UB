@@ -355,7 +355,7 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
                 type="button"
                 aria-pressed={mode === 'soft'}
                 onClick={() => selectMode('soft')}
-                className={`px-2 py-0.5 rounded-full transition-colors ${
+                className={`fw-hit px-2 py-0.5 rounded-full transition-colors ${
                   mode === 'soft'
                     ? 'bg-[#0B124D] dark:bg-[#FF633C] text-white font-bold shadow-xs'
                     : 'text-[#72778A] dark:text-slate-400 hover:text-black dark:hover:text-white'
@@ -368,7 +368,7 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
                 type="button"
                 aria-pressed={mode === 'vivid'}
                 onClick={() => selectMode('vivid')}
-                className={`px-2 py-0.5 rounded-full transition-colors ${
+                className={`fw-hit px-2 py-0.5 rounded-full transition-colors ${
                   mode === 'vivid'
                     ? 'bg-[#FF633C] text-white font-bold shadow-xs'
                     : 'text-[#72778A] dark:text-slate-400 hover:text-black dark:hover:text-white'
@@ -381,7 +381,7 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
                 type="button"
                 aria-pressed={mode === 'off'}
                 onClick={() => selectMode('off')}
-                className={`px-2 py-0.5 rounded-full transition-colors ${
+                className={`fw-hit px-2 py-0.5 rounded-full transition-colors ${
                   mode === 'off'
                     ? 'bg-slate-700 text-white font-bold shadow-xs'
                     : 'text-[#72778A] dark:text-slate-400 hover:text-black dark:hover:text-white'

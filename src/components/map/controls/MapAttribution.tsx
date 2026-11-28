@@ -38,7 +38,7 @@ export const MapAttribution: React.FC<{ basemap: BasemapId; terrain: boolean; is
       </span>
       <button
         type="button"
-        className="fw-attrib-toggle"
+        className="fw-attrib-toggle fw-hit"
         aria-expanded={open}
         aria-controls="fw-attrib-full"
         onClick={() => setOpen((o) => !o)}
