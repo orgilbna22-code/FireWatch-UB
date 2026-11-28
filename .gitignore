@@ -1,0 +1,18 @@
+node_modules/
+build/
+dist/
+coverage/
+data/
+*.sqlite*
+.aistudio/
+.playwright-cli/
+.DS_Store
+*.log
+.env*
+!.env.example
+dist-server/
+test-results/
+playwright-report/
+
+# local Lighthouse output
+lighthouse-reports/

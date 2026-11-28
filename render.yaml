@@ -1,0 +1,30 @@
+# Render Blueprint — FIREWATCH UB (one Node web service: Express API + built React app)
+# Deploy: Render dashboard → New → Blueprint → pick this repository.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: firewatch-ub
+    runtime: node
+    plan: free # free: sleeps after ~15 min idle (first visit then takes ~1 min); disk is temporary
+    region: singapore # closest Render region to Ulaanbaatar
+    # --include=dev: Vite/esbuild/TypeScript are devDependencies but are needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      # Write/admin endpoints fail closed without this; Render generates a long random value.
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # SQLite file. On the free plan the disk is reset on every deploy/restart
+      # (the app re-creates it; there is no real incident data yet).
+      # For persistence: paid plan + Disk mounted at /var/data, then set this to /var/data/firewatch.sqlite
+      - key: FIREWATCH_DB_PATH
+        value: ./data/firewatch.sqlite
+      # Optional secrets — set the values in the dashboard (never committed):
+      - key: GEMINI_API_KEY # AI explanations; the app works without it
+        sync: false
+      - key: FIRMS_MAP_KEY # NASA FIRMS satellite hotspots layer; optional
+        sync: false

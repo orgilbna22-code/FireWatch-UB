@@ -1,0 +1,1492 @@
+/* ============================================================
+   FIREWATCH DESIGN SYSTEM v2 — semantic tokens + primitives
+   New components use only these variables. Legacy utility classes
+   are remapped for dark mode in index.css.
+   ============================================================ */
+:root {
+  /* surfaces */
+  --fw-bg: #f3f5f9;
+  --fw-surface: #ffffff;
+  --fw-surface-2: #f1f4f9;
+  --fw-surface-3: #e5e9f1;
+  --fw-glass: rgba(255, 255, 255, 0.88);
+  --fw-glass-strong: rgba(255, 255, 255, 0.97);
+  --fw-border: rgba(15, 23, 42, 0.1);
+  --fw-border-strong: rgba(15, 23, 42, 0.2);
+  /* text */
+  --fw-text: #0b1020;
+  --fw-text-2: #3b4459;
+  --fw-muted: #555d72;
+  /* brand */
+  --fw-brand: #0b124d;
+  --fw-brand-2: #1b2470;
+  --fw-accent: #ff633c;
+  --fw-accent-strong: #e4501f;
+  --fw-on-accent: #ffffff;
+  /* risk scale (keep in sync with components/map/mapTheme.ts) */
+  --fw-risk-low: #1ba784;
+  --fw-risk-moderate: #f2b10f;
+  --fw-risk-high: #f06a1d;
+  --fw-risk-very-high: #c3123a;
+  /* data provenance */
+  --fw-real: #0b7a54;
+  --fw-real-bg: rgba(16, 185, 129, 0.13);
+  --fw-model: #4338ca;
+  --fw-model-bg: rgba(99, 102, 241, 0.13);
+  --fw-demo: #92400e;
+  --fw-demo-bg: rgba(245, 158, 11, 0.18);
+  --fw-sim: #a3134f;
+  --fw-sim-bg: rgba(236, 72, 153, 0.14);
+  --fw-off: #526072;
+  --fw-off-bg: rgba(100, 116, 139, 0.15);
+  /* shape */
+  --fw-radius-xs: 6px;
+  --fw-radius-sm: 10px;
+  --fw-radius: 14px;
+  --fw-radius-lg: 20px;
+  --fw-radius-xl: 28px;
+  /* elevation */
+  --fw-shadow-1: 0 1px 2px rgba(11, 16, 32, 0.06), 0 2px 8px rgba(11, 16, 32, 0.06);
+  --fw-shadow-2: 0 8px 28px -10px rgba(11, 16, 32, 0.3), 0 2px 6px rgba(11, 16, 32, 0.06);
+  --fw-shadow-3: 0 24px 60px -18px rgba(6, 10, 36, 0.45);
+  /* motion */
+  --fw-dur-fast: 120ms;
+  --fw-dur: 200ms;
+  --fw-dur-slow: 320ms;
+  --fw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* type scale */
+  --fw-fs-xs: 0.75rem;
+  --fw-fs-sm: 0.8125rem;
+  --fw-fs-base: 0.9375rem;
+  --fw-fs-lg: 1.125rem;
+  --fw-fs-xl: 1.375rem;
+  --fw-fs-2xl: 1.75rem;
+  --fw-fs-3xl: 2.25rem;
+}
+
+.dark {
+  --fw-bg: #070b16;
+  --fw-surface: #0f1526;
+  --fw-surface-2: #161d33;
+  --fw-surface-3: #1e2744;
+  --fw-glass: rgba(12, 17, 32, 0.84);
+  --fw-glass-strong: rgba(12, 17, 32, 0.96);
+  --fw-border: rgba(203, 213, 255, 0.12);
+  --fw-border-strong: rgba(203, 213, 255, 0.24);
+  --fw-text: #eef1ff;
+  --fw-text-2: #c4cae0;
+  --fw-muted: #9ea7c2;
+  --fw-real: #34d399;
+  --fw-real-bg: rgba(52, 211, 153, 0.14);
+  --fw-model: #a5b4fc;
+  --fw-model-bg: rgba(129, 140, 248, 0.17);
+  --fw-demo: #fbbf24;
+  --fw-demo-bg: rgba(251, 191, 36, 0.14);
+  --fw-sim: #f9a8d4;
+  --fw-sim-bg: rgba(244, 114, 182, 0.16);
+  --fw-off: #a3b1c6;
+  --fw-off-bg: rgba(148, 163, 184, 0.15);
+  --fw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --fw-shadow-2: 0 10px 30px -10px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- primitives ---------- */
+.fw-panel {
+  background: var(--fw-glass);
+  color: var(--fw-text);
+  border: 1px solid var(--fw-border);
+  border-radius: var(--fw-radius);
+  box-shadow: var(--fw-shadow-2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+.fw-panel-solid {
+  background: var(--fw-glass-strong);
+}
+.fw-card {
+  background: var(--fw-surface);
+  border: 1px solid var(--fw-border);
+  border-radius: var(--fw-radius);
+}
+.fw-card-2 {
+  background: var(--fw-surface-2);
+  border: 1px solid var(--fw-border);
+  border-radius: var(--fw-radius-sm);
+}
+.fw-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fw-muted);
+}
+.fw-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fw-text {
+  color: var(--fw-text);
+}
+.fw-text-2 {
+  color: var(--fw-text-2);
+}
+.fw-muted {
+  color: var(--fw-muted);
+}
+
+.fw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--fw-radius-sm);
+  font-size: var(--fw-fs-sm);
+  font-weight: 600;
+  color: var(--fw-text);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color var(--fw-dur-fast) var(--fw-ease), color var(--fw-dur-fast) var(--fw-ease),
+    border-color var(--fw-dur-fast) var(--fw-ease), transform var(--fw-dur-fast) var(--fw-ease);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fw-btn:hover {
+  background: var(--fw-surface-2);
+}
+.fw-btn:active {
+  transform: scale(0.97);
+}
+.fw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fw-btn[aria-pressed='true'],
+.fw-btn[data-active='true'] {
+  background: var(--fw-brand);
+  color: #fff;
+}
+.dark .fw-btn[aria-pressed='true'],
+.dark .fw-btn[data-active='true'] {
+  background: #e8ecff;
+  color: #0b1020;
+}
+/* Ember gradient: lightest stop #cc420e = 4.8:1 with white (AA for 13px text); --fw-accent alone was 2.96:1. */
+.fw-btn--primary {
+  background: linear-gradient(135deg, #cc420e, #b8330b);
+  color: var(--fw-on-accent);
+}
+.fw-btn--primary:hover {
+  background: linear-gradient(135deg, #b8330b, #a52d0a);
+}
+.fw-btn--outline {
+  border-color: var(--fw-border-strong);
+}
+.fw-icon-btn {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+.fw-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--fw-border);
+  margin: 6px 2px;
+}
+
+/* provenance badges — colour + text, never colour alone */
+.fw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.fw-badge--real {
+  color: var(--fw-real);
+  background: var(--fw-real-bg);
+}
+.fw-badge--model {
+  color: var(--fw-model);
+  background: var(--fw-model-bg);
+}
+.fw-badge--demo {
+  color: var(--fw-demo);
+  background: var(--fw-demo-bg);
+}
+.fw-badge--sim {
+  color: var(--fw-sim);
+  background: var(--fw-sim-bg);
+}
+.fw-badge--off {
+  color: var(--fw-off);
+  background: var(--fw-off-bg);
+}
+
+/* switch */
+.fw-switch {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--fw-surface-3);
+  border: 1px solid var(--fw-border-strong);
+  transition: background-color var(--fw-dur) var(--fw-ease), border-color var(--fw-dur) var(--fw-ease);
+}
+.fw-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform var(--fw-dur) var(--fw-ease);
+}
+.fw-switch[data-on='true'] {
+  background: var(--fw-accent);
+  border-color: var(--fw-accent);
+}
+.fw-switch[data-on='true']::after {
+  transform: translateX(14px);
+}
+
+/* range slider */
+.fw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.fw-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fw-surface-3);
+}
+.fw-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fw-surface-3);
+}
+.fw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--fw-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.fw-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--fw-accent);
+}
+
+/* ---------- MapLibre chrome ---------- */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale {
+  background: var(--fw-glass);
+  color: var(--fw-text);
+  border-color: var(--fw-text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.maplibregl-popup-content {
+  background: var(--fw-glass-strong);
+  color: var(--fw-text);
+  border-radius: var(--fw-radius-sm);
+  box-shadow: var(--fw-shadow-2);
+  border: 1px solid var(--fw-border);
+  padding: 10px 12px;
+  font-size: var(--fw-fs-sm);
+}
+.maplibregl-popup-tip {
+  display: none;
+}
+.maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--fw-accent);
+  outline-offset: -3px;
+}
+
+/* ---------- motion: transform & opacity only ---------- */
+@keyframes fwSheetIn {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fwSlideIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fwPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes fwShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.fw-sheet-in {
+  animation: fwSheetIn var(--fw-dur-slow) var(--fw-ease) both;
+}
+.fw-slide-in {
+  animation: fwSlideIn var(--fw-dur-slow) var(--fw-ease) both;
+}
+.fw-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fw-real);
+  animation: fwPulse 1.8s ease-in-out infinite;
+}
+.fw-skeleton {
+  background: linear-gradient(90deg, var(--fw-surface-2) 25%, var(--fw-surface-3) 50%, var(--fw-surface-2) 75%);
+  background-size: 200% 100%;
+  animation: fwShimmer 1.3s linear infinite;
+  border-radius: var(--fw-radius-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-sheet-in,
+  .fw-slide-in,
+  .fw-live-dot,
+  .fw-skeleton {
+    animation: none;
+  }
+}
+
+/* visually hidden but available to screen readers */
+.fw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* tactical incident marker — transform/opacity animation only */
+.fw-incident-marker {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #ff7a1a 45%, #c3123a 100%);
+  box-shadow: 0 0 18px 6px rgba(255, 90, 31, 0.65);
+}
+.fw-incident-marker::before,
+.fw-incident-marker::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 106, 29, 0.8);
+  animation: fwRing 1.8s var(--fw-ease) infinite;
+}
+.fw-incident-marker::after {
+  animation-delay: 0.9s;
+}
+@keyframes fwRing {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-incident-marker::before,
+  .fw-incident-marker::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* .fw-btn sets a transparent background; floating map buttons need the glass. */
+.fw-btn.fw-panel {
+  background: var(--fw-glass);
+}
+.fw-btn.fw-panel:hover {
+  background: var(--fw-glass-strong);
+}
+.fw-btn.fw-panel[aria-pressed='true'] {
+  background: var(--fw-brand);
+  color: #fff;
+}
+.dark .fw-btn.fw-panel[aria-pressed='true'] {
+  background: #e8ecff;
+  color: #0b1020;
+}
+
+/* ---------- "How it works" pipeline ---------- */
+.fw-pipeline-step {
+  animation: fwSheetIn 600ms var(--fw-ease) both;
+}
+.fw-pipeline-icon {
+  background: linear-gradient(135deg, var(--fw-brand), var(--fw-accent));
+  box-shadow: 0 8px 20px -8px rgba(255, 99, 60, 0.6);
+}
+.fw-pipeline-flow {
+  position: absolute;
+  top: 38px;
+  right: -14px;
+  width: 16px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--fw-border-strong);
+  z-index: 1;
+}
+.fw-pipeline-flow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 8px;
+  background: var(--fw-accent);
+  animation: fwFlow 1.4s linear infinite;
+}
+@keyframes fwFlow {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-pipeline-step,
+  .fw-pipeline-flow::after {
+    animation: none;
+  }
+}
+
+/* ---------- Theme-safe status band (FamilyQuickView etc.) ---------- */
+.fw-band {
+  --band: var(--fw-risk-low);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--band) 14%, var(--fw-surface)), color-mix(in oklab, var(--band) 6%, var(--fw-surface)));
+  border-color: color-mix(in oklab, var(--band) 38%, transparent);
+  color: var(--fw-text);
+}
+.fw-band[data-level='moderate'] {
+  --band: var(--fw-risk-moderate);
+}
+.fw-band[data-level='high'] {
+  --band: var(--fw-risk-very-high);
+}
+.fw-band-kicker {
+  color: color-mix(in oklab, var(--band) 70%, var(--fw-text));
+}
+.fw-band-title {
+  color: var(--fw-text);
+}
+.fw-band-body {
+  color: var(--fw-text-2);
+}
+.fw-band-meta {
+  color: var(--fw-muted);
+}
+
+/* ---------- Map popups must beat maplibre-gl.css (loaded later, sets background:#fff) ---------- */
+.maplibregl-map .maplibregl-popup-content {
+  background: var(--fw-glass-strong);
+  color: var(--fw-text);
+  border-radius: var(--fw-radius-sm);
+  box-shadow: var(--fw-shadow-2);
+  border: 1px solid var(--fw-border);
+  padding: 12px 34px 12px 14px;
+  font-size: var(--fw-fs-sm);
+  line-height: 1.45;
+}
+.maplibregl-map .maplibregl-popup-content b {
+  color: var(--fw-text);
+  font-weight: 700;
+}
+.maplibregl-map .maplibregl-popup-close-button {
+  color: var(--fw-text-2);
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  border-radius: 8px;
+}
+.maplibregl-map .maplibregl-popup-close-button:hover {
+  background: var(--fw-surface-2);
+}
+.maplibregl-map .maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--fw-text-2);
+}
+.maplibregl-map .maplibregl-ctrl-attrib {
+  background: var(--fw-glass);
+}
+
+/* ---------- Legacy muted text: AA contrast in both themes ----------
+ * The token is inherited, so on dark "inverse" surfaces (navy/red cards) the
+ * same class resolves to a light grey instead of an unreadable dark one. */
+:root {
+  --fw-legacy-muted: #535d72;
+}
+.dark {
+  --fw-legacy-muted: #a9b2cc;
+}
+.bg-\[\#0B124D\],
+.bg-\[\#11166B\],
+.bg-\[\#060A14\],
+.bg-slate-900,
+.bg-\[\#E93B2F\],
+.from-\[\#0B124D\] {
+  --fw-legacy-muted: #c6cde3;
+}
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-\[\#72778A\]\/70,
+html:not(.dark) .text-\[\#72778A\]\/80 {
+  color: var(--fw-legacy-muted);
+}
+
+/* ============================================================
+   DESIGN v3 — Liquid glass · Bento · Giant type · Soft 3D
+   Blur is used ONLY on a few small floating surfaces, never stacked,
+   switched off while the map moves and on low-power devices.
+   ============================================================ */
+:root {
+  --fw-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fw-glass-hi: rgba(255, 255, 255, 0.75);
+  --fw-glass-a: rgba(255, 255, 255, 0.78);
+  --fw-glass-b: rgba(255, 255, 255, 0.58);
+  --fw-glass-edge: rgba(255, 255, 255, 0.65);
+  --fw-soft-1: 0 1px 1px rgba(11, 16, 32, 0.04), 0 2px 4px rgba(11, 16, 32, 0.04), 0 8px 16px rgba(11, 16, 32, 0.05),
+    0 24px 48px -12px rgba(11, 16, 32, 0.12);
+  --fw-soft-2: 0 2px 2px rgba(11, 16, 32, 0.05), 0 6px 12px rgba(11, 16, 32, 0.06), 0 18px 36px rgba(11, 16, 32, 0.08),
+    0 40px 80px -20px rgba(11, 16, 32, 0.22);
+  --fw-ember: #ff5a1f;
+  --fw-ember-2: #ff8a3d;
+}
+.dark {
+  --fw-glass-hi: rgba(255, 255, 255, 0.14);
+  --fw-glass-a: rgba(30, 38, 66, 0.72);
+  --fw-glass-b: rgba(14, 19, 36, 0.6);
+  --fw-glass-edge: rgba(255, 255, 255, 0.12);
+  --fw-soft-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35), 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --fw-soft-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.45), 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Liquid glass surface (panels, nav, map controls) */
+.fw-panel,
+.fw-glass {
+  background: linear-gradient(140deg, var(--fw-glass-a), var(--fw-glass-b));
+  border: 1px solid var(--fw-glass-edge);
+  box-shadow: inset 0 1px 0 var(--fw-glass-hi), inset 0 -1px 0 rgba(0, 0, 0, 0.04), var(--fw-shadow-2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+}
+.fw-panel-solid {
+  background: var(--fw-glass-strong);
+}
+.fw-glass-nav {
+  background: linear-gradient(180deg, var(--fw-glass-a), var(--fw-glass-b));
+  border-bottom: 1px solid var(--fw-border);
+  box-shadow: inset 0 -1px 0 var(--fw-glass-hi);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+}
+/* While the map moves, glass becomes solid (no per-frame re-blur of the moving WebGL canvas). */
+.fw-map-moving .fw-panel,
+.fw-map-moving .fw-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--fw-glass-strong);
+}
+.fw-lowpower .fw-panel,
+.fw-lowpower .fw-glass,
+.fw-lowpower .fw-glass-nav {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--fw-glass-strong);
+}
+
+/* Bento card with soft 3D depth */
+.fw-bento {
+  position: relative;
+  background: var(--fw-surface);
+  color: var(--fw-text);
+  border: 1px solid var(--fw-border);
+  border-radius: var(--fw-radius-xl);
+  box-shadow: inset 0 1px 0 var(--fw-glass-hi), var(--fw-soft-1);
+  transition: transform 260ms var(--fw-spring), box-shadow 260ms var(--fw-ease-out);
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .fw-bento[data-lift]:hover {
+    transform: translateY(-4px) scale(1.006);
+    box-shadow: inset 0 1px 0 var(--fw-glass-hi), var(--fw-soft-2);
+  }
+}
+.fw-bento:active[data-lift] {
+  transform: scale(0.985);
+}
+
+/* Giant type */
+.fw-giant {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7.2vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.fw-hero-num {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 13vw, 9.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.fw-display {
+  font-family: var(--font-serif);
+  font-weight: 750;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.fw-ember-text {
+  background: linear-gradient(100deg, var(--fw-ember) 0%, #ffb347 45%, var(--fw-ember) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Entrance motion (transform/opacity only) */
+@keyframes fwRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fw-rise {
+  animation: fwRise 620ms var(--fw-ease-out) both;
+}
+@keyframes fwFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-rise {
+    animation: none;
+  }
+  .fw-bento {
+    transition: none;
+  }
+}
+
+/* ---------- Flame mark (soft-3D glass tile + layered SVG tongues) ---------- */
+.fw-flame-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 100%, #3a1422 0%, #131a3d 55%, #0b1030 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -10px 24px rgba(255, 90, 31, 0.25),
+    0 18px 40px -12px rgba(255, 90, 31, 0.45), 0 8px 18px rgba(6, 10, 36, 0.35);
+  overflow: hidden;
+  isolation: isolate;
+}
+.fw-flame-tile::after {
+  /* glass sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+}
+.fw-flame g,
+.fw-flame ellipse {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.fw-flame--live .fw-flame-outer {
+  animation: fwTongueA 2.4s ease-in-out infinite;
+}
+.fw-flame--live .fw-flame-mid {
+  animation: fwTongueB 1.7s ease-in-out infinite;
+}
+.fw-flame--live .fw-flame-core {
+  animation: fwTongueC 1.25s ease-in-out infinite;
+}
+.fw-flame--live .fw-flame-glow {
+  animation: fwGlow 2.4s ease-in-out infinite;
+}
+.fw-flame--live .fw-flame-sparks circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fwSpark 2.6s linear infinite;
+  opacity: 0;
+}
+.fw-flame--live .fw-flame-sparks circle:nth-child(2) {
+  animation-delay: 0.9s;
+}
+.fw-flame--live .fw-flame-sparks circle:nth-child(3) {
+  animation-delay: 1.7s;
+}
+@keyframes fwTongueA {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  35% {
+    transform: scale(0.97, 1.04) skewX(-2.5deg);
+  }
+  70% {
+    transform: scale(1.02, 0.97) skewX(2deg);
+  }
+}
+@keyframes fwTongueB {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  40% {
+    transform: scale(1.03, 0.95) skewX(3deg);
+  }
+  75% {
+    transform: scale(0.97, 1.06) skewX(-2deg);
+  }
+}
+@keyframes fwTongueC {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.94, 1.08);
+  }
+}
+@keyframes fwGlow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes fwSpark {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-flame--live g,
+  .fw-flame--live ellipse,
+  .fw-flame--live .fw-flame-sparks circle {
+    animation: none !important;
+  }
+}
+
+/* ---------- Hero: real-data city in soft 3D ---------- */
+.fw-city-stage {
+  position: relative;
+  perspective: 1400px;
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+}
+.fw-city-float {
+  width: 100%;
+  animation: fwFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+.fw-city-plane {
+  position: relative;
+  transform: rotateX(54deg) rotateZ(-16deg) scale(1.08);
+  transform-style: preserve-3d;
+  border-radius: 28px;
+  background: radial-gradient(80% 70% at 50% 55%, rgba(255, 90, 31, 0.1), rgba(11, 16, 48, 0) 70%),
+    linear-gradient(160deg, #0d1330, #0a0f26);
+  box-shadow: 0 60px 80px -30px rgba(6, 10, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: 18px;
+  opacity: 0.6;
+  transition: opacity 600ms var(--fw-ease-out);
+}
+.fw-city-plane.is-ready {
+  opacity: 1;
+}
+.fw-city-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fw-city-skeleton {
+  position: absolute;
+  inset: 18px;
+  opacity: 0.25;
+}
+.fw-city-caption {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  font-size: 11px;
+  color: var(--fw-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-city-float {
+    animation: none;
+  }
+}
+
+/* ---------- CSS soft-3D isometric "ger district" teaser ---------- */
+.fw-iso {
+  position: relative;
+  width: 210px;
+  height: 150px;
+  transform: rotateX(58deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+}
+.fw-iso i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #33416e;
+  box-shadow: 6px 6px 0 #222b4d;
+  transform: translateZ(var(--h, 8px));
+}
+.fw-iso i.is-burn {
+  background: #ff5a1f;
+  box-shadow: 6px 6px 0 #a3112d, 0 0 26px 8px rgba(255, 106, 29, 0.55);
+}
+.fw-iso i.is-burnt {
+  background: #2a2626;
+  box-shadow: 6px 6px 0 #161313;
+}
+
+/* ---------- Presentation mode v2 ---------- */
+.fw-tour-slide {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  /* Opaque cinematic gradient (no backdrop blur over the WebGL map behind it). */
+  background: radial-gradient(70% 60% at 85% 10%, rgba(255, 90, 31, 0.28), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(195, 18, 58, 0.25), transparent 60%),
+    linear-gradient(160deg, rgba(8, 11, 30, 0.97), rgba(13, 18, 48, 0.97));
+  color: #fff;
+  animation: fwFadeIn 420ms var(--fw-ease-out) both;
+  overflow-y: auto;
+}
+.fw-tour-slide-inner {
+  flex: 1;
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  padding: clamp(28px, 7vh, 90px) 0 24px;
+}
+.fw-tour-bar {
+  position: sticky;
+  bottom: 0;
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  padding: 14px 0 calc(16px + env(safe-area-inset-bottom));
+}
+.fw-tour-stat {
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.fw-tour-col {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.fw-tour-emergency {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 26px;
+  border-radius: 26px;
+  background: #c3123a;
+  color: #fff;
+  box-shadow: 0 20px 50px -14px rgba(195, 18, 58, 0.8);
+  transition: transform 220ms var(--fw-spring);
+}
+.fw-tour-emergency:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+.fw-tour-caption {
+  padding: 18px 20px;
+  border-radius: 26px;
+  background: rgba(10, 14, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+}
+.fw-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 150ms ease, transform 150ms var(--fw-spring);
+}
+.fw-tour-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.fw-tour-btn:active {
+  transform: scale(0.94);
+}
+.fw-tour-btn:disabled {
+  opacity: 0.4;
+}
+
+/* map hover readout */
+.fw-tip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor 10%, transparent);
+}
+.fw-tip-main {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+}
+.fw-tip-sub {
+  font-size: 11px;
+  color: var(--fw-text-2);
+}
+.fw-tip-score {
+  font-size: 22px;
+  font-weight: 800;
+  margin-left: 6px;
+}
+
+/* Solid (≈97 % opaque) panels gain nothing visible from blur but pay its full GPU cost
+   over the WebGL map (measured: opening the layer panel took 944 ms INP with blur). */
+.fw-panel.fw-panel-solid {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ================================================================== */
+/* v2.2 — richer palette tokens (warm ember→amber→gold, cool night→teal) */
+/* ================================================================== */
+:root {
+  --fw-warm-1: #ff4d1a; /* ember */
+  --fw-warm-2: #ff8a1f; /* amber */
+  --fw-warm-3: #ffc233; /* gold */
+  --fw-cool-1: #1e2a78; /* night blue */
+  --fw-cool-2: #2563eb; /* blue */
+  --fw-cool-3: #14b8a6; /* teal */
+  --fw-grad-warm: linear-gradient(120deg, var(--fw-warm-1), var(--fw-warm-2) 55%, var(--fw-warm-3));
+  --fw-grad-cool: linear-gradient(120deg, var(--fw-cool-1), var(--fw-cool-2) 55%, var(--fw-cool-3));
+  --fw-grad-help: linear-gradient(90deg, var(--fw-cool-3), var(--fw-warm-2) 55%, var(--fw-warm-1));
+  --fw-grad-risk: linear-gradient(90deg, #1ba784 0%, #8cc43c 22%, #f2b10f 42%, #f06a1d 68%, #c3123a 100%);
+  /* text-safe variants (AA on light surfaces) */
+  --fw-warm-text: #b93a06;
+  --fw-cool-text: #0f766e;
+}
+.dark {
+  --fw-warm-text: #ffad5c;
+  --fw-cool-text: #5eead4;
+}
+
+/* ------------------------- response card -------------------------- */
+.fw-resp-card {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--fw-radius-lg);
+  background: var(--fw-surface-2);
+  isolation: isolate;
+  overflow: hidden;
+}
+/* gradient hairline border (pseudo-element, no layout cost) */
+.fw-resp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--fw-grad-help);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  pointer-events: none;
+}
+/* soft glow in the corner (static) */
+.fw-resp-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -60px;
+  top: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--fw-warm-2) 28%, transparent), transparent);
+  pointer-events: none;
+}
+.fw-resp-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--fw-cool-text);
+  background: color-mix(in oklab, var(--fw-cool-3) 14%, transparent);
+}
+.fw-resp-hero {
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border-radius: var(--fw-radius);
+  padding: 4px 2px;
+  transition: transform 300ms var(--fw-spring, ease);
+}
+.fw-resp-hero:hover {
+  transform: translateY(-1px);
+}
+.fw-resp-hero:active {
+  transform: scale(0.985);
+}
+.fw-resp-km {
+  font-size: clamp(2.9rem, 9vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  background: var(--fw-grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* fallback colour for forced-colours / no background-clip */
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .fw-resp-km {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+}
+.fw-resp-unit {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--fw-warm-text);
+}
+.fw-resp-eta {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--fw-text);
+}
+.fw-resp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--fw-text-2);
+  background: var(--fw-surface-3);
+}
+.fw-resp-chip--warm {
+  color: var(--fw-warm-text);
+  background: color-mix(in oklab, var(--fw-warm-2) 16%, transparent);
+}
+.fw-resp-chip--cool {
+  color: var(--fw-cool-text);
+  background: color-mix(in oklab, var(--fw-cool-3) 15%, transparent);
+}
+.fw-resp-alt {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--fw-text-2);
+  transition: background-color 160ms ease;
+}
+.fw-resp-alt:hover {
+  background: var(--fw-surface-3);
+}
+.fw-resp-alt.is-on {
+  background: color-mix(in oklab, var(--fw-warm-2) 13%, var(--fw-surface));
+  color: var(--fw-text);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fw-warm-2) 45%, transparent);
+}
+.fw-resp-rank {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--fw-grad-cool);
+}
+.fw-resp-alt.is-on .fw-resp-rank {
+  background: var(--fw-grad-warm);
+}
+.fw-resp-note {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--fw-text-2);
+  background: color-mix(in oklab, var(--fw-risk-very-high) 8%, var(--fw-surface));
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-resp-hero {
+    transition: none;
+  }
+}
+
+/* ------------------------- toasts (PWA) --------------------------- */
+.fw-toast-stack {
+  position: fixed;
+  z-index: 1250;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .fw-toast-stack {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    align-items: flex-start;
+  }
+}
+.fw-toast {
+  pointer-events: auto;
+  width: min(100%, 420px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  color: var(--fw-text);
+  background: var(--fw-surface);
+  box-shadow: var(--fw-shadow-3);
+  position: relative;
+  animation: fw-toast-in 420ms var(--fw-spring, ease) both;
+}
+.fw-toast::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--fw-grad-help);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.fw-toast--warn {
+  color: var(--fw-demo);
+  /* tint over an opaque surface (demo-bg is translucent) */
+  background: linear-gradient(var(--fw-demo-bg), var(--fw-demo-bg)), var(--fw-surface);
+}
+@keyframes fw-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-toast {
+    animation: none;
+  }
+}
+
+/* freshness read-out ("updated N min ago") */
+.fw-fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--fw-text-2);
+}
+.fw-fresh.is-old {
+  color: var(--fw-demo);
+}
+.fw-fresh.is-old .fw-live-dot {
+  background: var(--fw-risk-moderate);
+}
+
+/* ------------------------- risk scale bar ------------------------- */
+.fw-scale {
+  width: 100%;
+}
+.fw-scale-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--fw-grad-risk);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+.fw-scale.is-compact .fw-scale-track {
+  height: 8px;
+}
+.fw-scale-marker {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--fw-surface);
+  border: 3px solid var(--fw-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: left 900ms var(--fw-ease-out);
+}
+.fw-scale-labels {
+  display: flex;
+  margin-top: 5px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--fw-text-2);
+}
+.fw-scale-labels span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.fw-scale-labels b {
+  font-weight: 700;
+  color: var(--fw-muted);
+}
+.fw-scale-labels em {
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------- bento gradient hairline --------------------- */
+.fw-bento::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--fw-cool-3) 55%, transparent), transparent 38%, transparent 62%, color-mix(in oklab, var(--fw-warm-2) 60%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 260ms var(--fw-ease-out);
+}
+@media (hover: hover) {
+  .fw-bento[data-lift]:hover {
+    transform: perspective(1000px) rotateX(1.4deg) translateY(-4px) scale(1.006);
+  }
+  .fw-bento[data-lift]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------------------- mesh glow (static) ------------------------ */
+.fw-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 65% at 100% 0%, color-mix(in oklab, var(--fw-warm-2) 16%, transparent), transparent 62%),
+    radial-gradient(40% 50% at 78% 92%, color-mix(in oklab, var(--fw-warm-1) 9%, transparent), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, color-mix(in oklab, var(--fw-cool-2) 12%, transparent), transparent 60%),
+    radial-gradient(35% 40% at 8% 6%, color-mix(in oklab, var(--fw-cool-3) 9%, transparent), transparent 60%);
+}
+.dark .fw-mesh {
+  background:
+    radial-gradient(55% 65% at 100% 0%, color-mix(in oklab, var(--fw-warm-2) 22%, transparent), transparent 62%),
+    radial-gradient(40% 50% at 78% 92%, color-mix(in oklab, var(--fw-warm-1) 14%, transparent), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, color-mix(in oklab, var(--fw-cool-2) 22%, transparent), transparent 60%),
+    radial-gradient(35% 40% at 8% 6%, color-mix(in oklab, var(--fw-cool-3) 14%, transparent), transparent 60%);
+}
+
+/* gradient headline variants (AA: used only at display sizes ≥ 24px bold) */
+.fw-cool-text {
+  background: linear-gradient(100deg, var(--fw-cool-2), var(--fw-cool-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .fw-cool-text {
+  background: linear-gradient(100deg, #7aa7ff, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ------------------------ reveal on scroll ------------------------ */
+.fw-reveal-on .fw-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.99);
+  transition: opacity 700ms var(--fw-ease-out), transform 800ms var(--fw-spring, ease);
+}
+.fw-reveal-on .fw-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-reveal-on .fw-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* map placeholder while the lazy MapLibre chunk loads (static radial glow, no animation) */
+.fw-map-loading {
+  background:
+    radial-gradient(45% 40% at 55% 50%, color-mix(in oklab, var(--fw-warm-2) 14%, transparent), transparent 70%),
+    radial-gradient(60% 55% at 30% 60%, color-mix(in oklab, var(--fw-cool-2) 16%, transparent), transparent 70%);
+}
+
+/* map credits (React-rendered; replaces MapLibre's late-painting control) */
+.fw-attrib {
+  position: absolute;
+  z-index: 12;
+  right: 6px;
+  bottom: 6px;
+  max-width: min(78%, 520px);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--fw-text-2);
+  background: var(--fw-glass);
+}
+.fw-attrib a {
+  color: inherit;
+  text-decoration: none;
+}
+.fw-attrib a:hover,
+.fw-attrib a:focus-visible {
+  text-decoration: underline;
+}
+.fw-attrib-toggle {
+  display: none;
+  font: inherit;
+  color: inherit;
+  margin-left: 4px;
+}
+@media (max-width: 639px) {
+  .fw-attrib-toggle {
+    display: inline;
+  }
+  .fw-attrib:not(.is-open) .fw-attrib-full {
+    display: none;
+  }
+  .fw-attrib:not(.is-open) .fw-attrib-toggle {
+    margin-left: 0;
+  }
+}
