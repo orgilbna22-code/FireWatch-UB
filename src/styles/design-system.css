@@ -724,15 +724,6 @@ html:not(.dark) .text-\[\#72778A\]\/80 {
 .fw-rise {
   animation: fwRise 620ms var(--fw-ease-out) both;
 }
-@keyframes fwFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .fw-rise {
     animation: none;
@@ -856,53 +847,172 @@ html:not(.dark) .text-\[\#72778A\]\/80 {
 }
 
 /* ---------- Hero: real-data city in soft 3D ---------- */
-.fw-city-stage {
-  position: relative;
-  perspective: 1400px;
-  min-height: 320px;
+/* ---------- Landing hero: spike map of Ulaanbaatar ---------- */
+.fw-spikes {
+  margin: 0;
   display: grid;
-  place-items: center;
+  gap: 12px;
 }
-.fw-city-float {
-  width: 100%;
-  animation: fwFloat 7s ease-in-out infinite;
-  will-change: transform;
-}
-.fw-city-plane {
+.fw-spikes-stage {
   position: relative;
-  transform: rotateX(54deg) rotateZ(-16deg) scale(1.08);
-  transform-style: preserve-3d;
-  border-radius: 28px;
-  background: radial-gradient(80% 70% at 50% 55%, rgba(255, 90, 31, 0.1), rgba(11, 16, 48, 0) 70%),
-    linear-gradient(160deg, #0d1330, #0a0f26);
-  box-shadow: 0 60px 80px -30px rgba(6, 10, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  padding: 18px;
-  opacity: 0.6;
-  transition: opacity 600ms var(--fw-ease-out);
-}
-.fw-city-plane.is-ready {
-  opacity: 1;
-}
-.fw-city-canvas {
-  display: block;
   width: 100%;
-  height: auto;
+  touch-action: manipulation;
 }
-.fw-city-skeleton {
-  position: absolute;
-  inset: 18px;
-  opacity: 0.25;
+.fw-spikes-stage.is-pointing {
+  cursor: pointer;
 }
-.fw-city-caption {
+.fw-spikes-canvas {
   position: absolute;
-  bottom: 4px;
-  right: 8px;
-  font-size: 11px;
-  color: var(--fw-muted);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fw-spikes-skeleton {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 48%;
+  bottom: 14%;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.fw-spikes-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 4px 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--fw-text);
+  background: color-mix(in srgb, var(--fw-surface) 82%, transparent);
+  border: 1px solid var(--fw-border);
+  box-shadow: 0 4px 14px -6px rgba(6, 10, 36, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 180ms var(--fw-ease-out), transform 180ms var(--fw-ease-out), border-color 180ms;
+}
+/* Labels arrive once the spikes have risen — one orchestrated moment, not two. */
+@keyframes fwSpikeLabelIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.fw-spikes-label {
+  animation: fwSpikeLabelIn 420ms var(--fw-ease-out) 1150ms both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .fw-city-float {
+  .fw-spikes-label {
     animation: none;
+  }
+}
+.fw-spikes-label:hover,
+.fw-spikes-label.is-on {
+  transform: translateY(-2px);
+  border-color: var(--fw-text-2);
+}
+.fw-spikes-label:focus-visible {
+  outline: 2px solid var(--fw-text);
+  outline-offset: 2px;
+}
+.fw-spikes-label.is-dim {
+  opacity: 0.45;
+}
+.fw-spikes-label-score {
+  min-width: 26px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.fw-spikes-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 74px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--fw-surface-2) 70%, transparent);
+  border: 1px solid var(--fw-border);
+}
+.fw-spikes-kicker {
+  font-size: 12px;
+  color: var(--fw-muted);
+}
+.fw-spikes-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--fw-text);
+}
+.fw-spikes-score {
+  font-size: 18px;
+  font-weight: 800;
+}
+.fw-spikes-score .fw-muted {
+  font-size: 12px;
+  font-weight: 600;
+}
+.fw-spikes-chip {
+  align-self: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+.fw-spikes-meta {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--fw-text-2);
+}
+.fw-spikes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--fw-text-2);
+}
+.fw-spikes-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fw-spikes-key svg {
+  color: var(--fw-text-2);
+}
+.fw-spikes-swatches {
+  display: inline-flex;
+  gap: 2px;
+}
+.fw-spikes-swatches i {
+  width: 9px;
+  height: 12px;
+  border-radius: 2px;
+}
+@media (max-width: 639px) {
+  .fw-spikes-name {
+    font-size: 17px;
+  }
+  .fw-spikes-readout {
+    flex-wrap: wrap;
   }
 }
 

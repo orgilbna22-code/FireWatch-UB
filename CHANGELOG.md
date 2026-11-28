@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.3.0 — 2026-11-28 · Hero spike map
+
+The landing hero visual was a tilted dark slab of evenly sized dots. It had no place names, no legend and no way to tell what it showed. It is now a **spike map** of Ulaanbaatar (the form used by Alasdair Rae's population maps and D3's spike-map example): height is read linearly, so it compares honestly.
+
+- **One spike per ~450 m cell of the real OSM building grid.** Height = buildings in the cell (REAL, linear scale). Colour = today's modelled khoroo risk (MODELLED), in the same 4 colours as the map legend.
+- **Context:** real OSM district outlines on the ground, faded at the edges, and the 12 OSM fire stations as beacons.
+- **Understandable on its own:** district name labels with today's score, a readout card (district, score/100, level, buildings, fire stations), and a legend with REAL / MODELLED badges.
+- **Interactive:** hover or focus a district (mouse, keyboard or tap) and the other districts dim to grey while its ground is tinted. "Show on map" opens the map at that district's riskiest khoroo.
+- **One orchestrated moment:** spikes rise once from Sükhbaatar Square outwards (1.7 s), then the labels fade in. After that nothing animates until someone points. The old infinite CSS float is gone. With reduced motion, everything is drawn at once.
+- **Performance:** Canvas 2D, painted only while something changes, with no `shadowBlur` (one pre-rendered glow sprite instead). A full frame measured 6–10 ms in dev mode. The 52 kB grid still loads after first paint. The stage keeps a fixed aspect ratio, so CLS is 0.
+- **Lighthouse** (production build): landing mobile 94 (TBT 120 ms, was 170 ms), landing desktop 100, a11y / BP / SEO 100.
+- Geometry (projection, fitting, draw order, hit-testing) is in `spikeGeometry.ts`, with 6 unit tests.
+
 ## 2.2.1 — 2026-11-28 · Post-deploy audit
 
 Audit of the live Render site against the local build.

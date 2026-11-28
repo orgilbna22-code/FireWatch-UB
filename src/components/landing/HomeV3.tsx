@@ -13,7 +13,7 @@ import { UB_DISTRICTS, UB_FIRE_STATIONS } from '../../data/ubGeoData';
 import { FlameMark } from '../brand/FlameMark';
 import { RiskScaleBar } from '../common/RiskScaleBar';
 import { agoText, useMinutesAgo } from '../common/PWAStatus';
-import { CityDotsVisual } from './CityDotsVisual';
+import { CitySpikes } from './CitySpikes';
 
 interface Props {
   language: Language;
@@ -53,7 +53,7 @@ export const HomeV3: React.FC<Props> = ({ language, onSelectTab, onMapCommand, o
   return (
     <div className="max-w-[1440px] mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-10 space-y-4 fw-text">
       {/* ---------------- HERO ---------------- */}
-      <section className="fw-bento fw-rise p-6 sm:p-10 lg:p-14 grid lg:grid-cols-[1.1fr_1fr] gap-8 items-center" aria-labelledby="hero-h">
+      <section className="fw-bento fw-rise p-6 sm:p-10 lg:p-14 grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-center" aria-labelledby="hero-h">
         <div className="fw-mesh" aria-hidden="true" />
         <div className="relative space-y-6">
           <div className="flex items-center gap-2 flex-wrap text-sm">
@@ -122,7 +122,12 @@ export const HomeV3: React.FC<Props> = ({ language, onSelectTab, onMapCommand, o
           </div>
         </div>
         <div className="relative">
-          <CityDotsVisual khoroos={fire.khoroos} isMn={isMn} />
+          <CitySpikes
+            khoroos={fire.khoroos}
+            districts={fire.districts}
+            isMn={isMn}
+            onOpenDistrict={(districtId) => onMapCommand({ type: 'selectTop', districtId })}
+          />
         </div>
       </section>
 
