@@ -94,9 +94,10 @@ export function useMapLibre(containerRef: RefObject<HTMLDivElement | null>, opts
     map.addControl(new ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-left');
     map.keyboard.enable();
     // The OpenFreeMap style references a "wood-pattern" sprite that its own sprite sheet lacks, which
-    // logs a warning on every load. Supply a transparent pixel for any missing style image instead.
-    map.on('styleimagemissing', (e) => {
-      if (!map.hasImage(e.id)) map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) });
+    // logs a warning on every load. MapLibre 6 warns before it fires `styleimagemissing`, so the
+    // resolver (called first) supplies a transparent pixel for any missing style image instead.
+    map.setMissingStyleImageResolver((id) => {
+      if (!map.hasImage(id)) map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
     });
 
     const onStyleLoad = () => {
