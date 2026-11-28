@@ -130,9 +130,20 @@ function parseForecastBlock(
 let latestHourly: { fetchedAtMs: number; byDistrict: Record<string, HourlyWeatherPoint[]> } | null = null;
 export const getLatestHourly = () => latestHourly;
 
+/**
+ * After Open-Meteo answers 429 (e.g. a shared hosting egress IP that other apps have
+ * used up), stop calling it for a while instead of re-trying on every visitor request,
+ * which only keeps the IP blocked. Browsers fall back to fetching Open-Meteo directly.
+ */
+let upstreamBlockedUntil = 0;
+export const RATE_LIMIT_COOLDOWN_MS = 5 * 60_000;
+
 export async function fetchAllDistrictsOpenMeteo(
   db: ReturnType<typeof createFireWatchDb>
 ) {
+  if (Date.now() < upstreamBlockedUntil) {
+    throw new Error('Open-Meteo HTTP 429 (cooling down)');
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9500);
   const lats = UB_DISTRICT_SEEDS.map((d) => d.lat).join(',');
@@ -151,6 +162,10 @@ export async function fetchAllDistrictsOpenMeteo(
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
+    if (res.status === 429) {
+      const retryAfterS = Number(res.headers.get('retry-after'));
+      upstreamBlockedUntil = Date.now() + (Number.isFinite(retryAfterS) && retryAfterS > 0 ? retryAfterS * 1000 : RATE_LIMIT_COOLDOWN_MS);
+    }
     if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
     const jsonRaw = (await res.json()) as OpenMeteoForecastBlock | OpenMeteoForecastBlock[];
     const blocks: OpenMeteoForecastBlock[] = Array.isArray(jsonRaw) ? jsonRaw : [jsonRaw];

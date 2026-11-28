@@ -320,6 +320,15 @@ class LiveWeatherEngine {
       const payload = (await apiRes.json()) as ServerWeatherResponse;
 
       if (payload.status === 'unavailable' || typeof payload.tempCelsius !== 'number') {
+        // The server's egress IP can be rate-limited by Open-Meteo (e.g. Render's shared
+        // free-tier IPs → HTTP 429) while the visitor's own IP is not: fetch the same
+        // public forecast directly from the browser before declaring weather unavailable.
+        try {
+          await this.fetchDirectOpenMeteo(controller.signal);
+          return;
+        } catch {
+          /* fall through to the honest "unavailable" state */
+        }
         this.patch({
           status: 'unavailable',
           isLive: false,
