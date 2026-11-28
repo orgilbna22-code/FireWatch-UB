@@ -21,7 +21,7 @@ for (const file of tracked.filter((f) => /\.(tsx?|jsx?|mjs|html)$/.test(f) && !f
   for (const m of text.matchAll(IMPORT)) {
     const spec = (m[1] ?? m[2] ?? m[3] ?? m[4]).split('?')[0];
     const base = spec.startsWith('/src/') ? spec.slice(1) : path.posix.normalize(path.posix.join(path.posix.dirname(file), spec));
-    if (/^(dist|dist-server)//.test(base)) continue; // build outputs, created by npm run build
+    if (/^(dist|dist-server)\//.test(base)) continue; // build outputs, created by npm run build
     const hitExact = EXTS.some((e) => exact.has(base + e));
     if (hitExact) continue;
     const ci = EXTS.map((e) => lower.get((base + e).toLowerCase())).find(Boolean);
