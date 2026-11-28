@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Map as MapIcon } from 'lucide-react';
+import { Map as MapIcon, MousePointerClick } from 'lucide-react';
 import type { DistrictData, KhorooData, RiskLevel } from '../../types';
 import { UB_FIRE_STATIONS, UB_KHOROOS } from '../../data/ubGeoData';
 import { districtOuterRing } from '../../data/geo';
@@ -9,7 +9,7 @@ import { riskLevelFromScore } from '../../utils/riskEngine';
 import {
   buildScene,
   fitBounds,
-  hitTest,
+  groupAtGround,
   inHeroView,
   mixHex,
   PROJ,
@@ -36,12 +36,16 @@ interface Palette {
   left: string[][];
   right: string[][];
   ground: string;
+  /** Outline of the hovered / selected district. */
+  focus: string;
+  wash: string;
   station: string;
 }
 
 function makePalette(dark: boolean): Palette {
-  const mutedL = dark ? '#343d5e' : '#d6dce8';
-  const mutedR = dark ? '#272f4c' : '#c4cbda';
+  // Close to the stage background, so unselected districts recede instead of forming a grey mass.
+  const mutedL = dark ? '#262d48' : '#dfe4ee';
+  const mutedR = dark ? '#1e243b' : '#d1d7e4';
   const left: string[][] = [];
   const right: string[][] = [];
   LEVELS.forEach((lv) => {
@@ -56,6 +60,8 @@ function makePalette(dark: boolean): Palette {
     left,
     right,
     ground: dark ? 'rgba(165,180,230,0.30)' : 'rgba(30,41,80,0.22)',
+    focus: dark ? '#f5f7ff' : '#0b1020',
+    wash: dark ? 'rgba(255,255,255,0.05)' : 'rgba(11,16,32,0.04)',
     station: dark ? '#f5f7ff' : '#0b1020',
   };
 }
@@ -108,6 +114,8 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
   const [hover, setHover] = useState(-1);
   const [selected, setSelected] = useState(-1);
   const [ready, setReady] = useState(false);
+  /** The "click a district" hint stays until the visitor first points at or picks a district. */
+  const [touched, setTouched] = useState(false);
 
   // ---- data ---------------------------------------------------------------
   useEffect(() => {
@@ -195,7 +203,8 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
     f: 0,
     fTarget: 0,
     dimGroup: -1,
-    tint: '#F06A1D',
+    hoverGroup: -1,
+    selGroup: -1,
     lastFrame: 0,
     raf: 0,
     ground: null as HTMLCanvasElement | null,
@@ -229,7 +238,7 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
     ctx.clearRect(0, 0, W, H);
 
     // Ground: real district outlines with a soft elliptical fade, cached per size/theme/highlight.
-    const key = `${W}x${H}:${P.dark}:${s.dimGroup}:${s.tint}:${dpr}`;
+    const key = `${W}x${H}:${P.dark}:${s.hoverGroup}:${s.selGroup}:${dpr}`;
     if (s.groundKey !== key) {
       s.ground = renderGround(s, dpr);
       s.groundKey = key;
@@ -392,42 +401,71 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
     requestPaint();
   }, [built, fit, size, districts, requestPaint]);
 
-  // Highlight: hover beats a sticky selection; nothing dims until someone points at a district.
-  const active = hover >= 0 ? hover : selected;
+  // Two separate states, so the readout never changes under a moving pointer:
+  //   hover    = preview only: outline on the ground + a tooltip; nothing dims, readout stays put
+  //   selected = a click / tap / Enter: other districts dim, the readout and its button follow it
+  useEffect(() => {
+    if (hover >= 0 || selected >= 0) setTouched(true);
+  }, [hover, selected]);
   useEffect(() => {
     const s = st.current;
-    if (active >= 0) {
-      s.dimGroup = active;
-      const gi = built?.groups[active];
-      if (gi) s.tint = RISK_COLORS[gi.level];
+    s.hoverGroup = hover;
+    s.selGroup = selected;
+    if (selected >= 0) {
+      s.dimGroup = selected;
       s.fTarget = 1;
     } else {
       s.fTarget = 0;
     }
     requestPaint();
-  }, [active, built, requestPaint]);
+  }, [hover, selected, requestPaint]);
 
+  /** District whose real ground outline is under the pointer (stable: regions are large and never overlap). */
   const groupAt = useCallback(
     (clientX: number, clientY: number) => {
       const el = wrapRef.current;
       if (!el || !built || !fit) return -1;
       const r = el.getBoundingClientRect();
-      const i = hitTest(built.scene, fit, clientX - r.left, clientY - r.top, 10);
-      return i >= 0 ? built.scene.group[i] : -1;
+      return groupAtGround(st.current.outlines, fit, clientX - r.left, clientY - r.top, (g) => !!built.groups[g]);
     },
     [built, fit]
   );
 
+  const tipRef = useRef<HTMLDivElement>(null);
+  const onLabel = (e: React.SyntheticEvent) => !!(e.target as HTMLElement).closest?.('.fw-spikes-label');
   const onPointerMove = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
+    const tip = tipRef.current;
+    // Labels handle their own hover; letting the event fall through picked whatever lay beneath them.
+    if (onLabel(e)) {
+      if (tip) tip.style.opacity = '0';
+      return;
+    }
     const g = groupAt(e.clientX, e.clientY);
     if (g !== hover) setHover(g);
+    const el = wrapRef.current;
+    if (tip && el) {
+      const r = el.getBoundingClientRect();
+      const x = Math.min(r.width - 90, Math.max(90, e.clientX - r.left));
+      const y = Math.max(44, e.clientY - r.top);
+      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      tip.style.opacity = g >= 0 ? '1' : '0';
+    }
+  };
+  const hideTip = () => {
+    if (tipRef.current) tipRef.current.style.opacity = '0';
+  };
+  const onPointerLeave = () => {
+    setHover(-1);
+    hideTip();
   };
   const onClick = (e: React.MouseEvent) => {
+    if (onLabel(e)) return;
     const g = groupAt(e.clientX, e.clientY);
-    // Tapping empty ground clears the selection; tapping the selected district again does too.
+    // Clicking outside the city clears the selection; clicking the selected district again does too.
     setSelected((p) => (g < 0 || p === g ? -1 : g));
   };
+  const toggle = (g: number) => setSelected((p) => (p === g ? -1 : g));
 
   // ---- labels (HTML, so they stay crisp, focusable and translatable) -------
   const labels: LabelPos[] = useMemo(() => {
@@ -474,8 +512,15 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
   }, [built, fit, size]);
 
   const narrow = (size?.w ?? 0) < 460;
-  const shownGroup = active >= 0 ? active : built?.topGroup ?? -1;
+  const shownGroup = selected >= 0 ? selected : built?.topGroup ?? -1;
   const info = built && shownGroup >= 0 ? built.groups[shownGroup] : null;
+  const hoverInfo = built && hover >= 0 ? built.groups[hover] : null;
+  const pickable = built
+    ? built.groups
+        .map((gi, g) => (gi ? { g, gi } : null))
+        .filter((x): x is { g: number; gi: GroupInfo } => !!x)
+        .sort((a, b) => b.gi.score - a.gi.score)
+    : [];
   const levelLabel = (lv: RiskLevel) => (isMn ? RISK_LABEL_MN[lv] : RISK_LABEL_EN[lv]);
   const fmt = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ');
 
@@ -486,7 +531,7 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
         className={`fw-spikes-stage ${hover >= 0 ? 'is-pointing' : ''}`}
         style={{ aspectRatio: String(SPIKES_ASPECT) }}
         onPointerMove={onPointerMove}
-        onPointerLeave={() => setHover(-1)}
+        onPointerLeave={onPointerLeave}
         onClick={onClick}
       >
         <canvas ref={canvasRef} className="fw-spikes-canvas" aria-hidden="true" />
@@ -497,23 +542,26 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
             const gi = built.groups[g];
             if (!gi) return null;
             if (narrow && g !== shownGroup) return null;
-            const on = g === active;
+            const isSel = g === selected;
             return (
               <button
                 key={gi.id}
                 type="button"
-                className={`fw-spikes-label ${on ? 'is-on' : ''} ${active >= 0 && !on ? 'is-dim' : ''}`}
+                className={`fw-spikes-label ${isSel ? 'is-on' : ''} ${g === hover ? 'is-hover' : ''} ${selected >= 0 && !isSel ? 'is-dim' : ''}`}
                 style={{ left, top }}
-                aria-pressed={g === selected}
+                aria-pressed={isSel}
                 aria-label={`${gi.name}: ${isMn ? 'эрсдэл' : 'risk'} ${gi.score}/100, ${levelLabel(gi.level)}`}
-                onMouseEnter={() => setHover(g)}
-                onMouseLeave={() => setHover(-1)}
-                onFocus={() => setHover(g)}
-                onBlur={() => setHover(-1)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelected((p) => (p === g ? -1 : g));
+                onMouseEnter={() => {
+                  hideTip();
+                  setHover(g);
                 }}
+                onMouseLeave={() => setHover(-1)}
+                onFocus={() => {
+                  hideTip();
+                  setHover(g);
+                }}
+                onBlur={() => setHover(-1)}
+                onClick={() => toggle(g)}
               >
                 <span>{gi.name}</span>
                 <span className="fw-spikes-label-score" style={{ background: RISK_COLORS[gi.level] }}>
@@ -522,20 +570,65 @@ export const CitySpikes: React.FC<Props> = ({ khoroos, districts, isMn, onOpenDi
               </button>
             );
           })}
+        {ready && !narrow && (
+          <p className={`fw-spikes-coach ${touched ? 'is-gone' : ''}`} aria-hidden="true">
+            <MousePointerClick className="w-4 h-4" />
+            {isMn ? 'Дүүрэг дээр дарж сонгоно уу' : 'Click a district to select it'}
+          </p>
+        )}
+        <div ref={tipRef} className="fw-spikes-tip" aria-hidden="true">
+          {hoverInfo && (
+            <>
+              <span className="fw-spikes-tip-name">
+                {hoverInfo.name}
+                <span className="fw-spikes-label-score" style={{ background: RISK_COLORS[hoverInfo.level] }}>
+                  {hoverInfo.score}
+                </span>
+              </span>
+              <span className="fw-spikes-tip-hint">
+                {hover === selected
+                  ? isMn
+                    ? 'Сонгогдсон. Дахин дарвал болино'
+                    : 'Selected. Click again to clear'
+                  : isMn
+                    ? 'Дарж сонгох'
+                    : 'Click to select'}
+              </span>
+            </>
+          )}
+        </div>
       </div>
+
+      {narrow && pickable.length > 0 && (
+        <div className="fw-spikes-chips" role="group" aria-label={isMn ? 'Дүүрэг сонгох' : 'Choose a district'}>
+          {pickable.map(({ g, gi }) => (
+            <button key={gi.id} type="button" className="fw-spikes-chip-btn" aria-pressed={g === selected} onClick={() => toggle(g)}>
+              <span>{gi.name}</span>
+              <span className="fw-spikes-label-score" style={{ background: RISK_COLORS[gi.level] }}>
+                {gi.score}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="fw-spikes-readout" aria-live="polite">
         {info ? (
           <>
             <div className="min-w-0">
               <p className="fw-spikes-kicker">
-                {active >= 0
-                  ? isMn
-                    ? 'Сонгосон дүүрэг'
-                    : 'Selected district'
-                  : isMn
-                    ? 'Өнөөдөр хамгийн өндөр эрсдэлтэй'
-                    : 'Highest risk today'}
+                {selected >= 0 ? (
+                  <>
+                    {isMn ? 'Сонгосон дүүрэг' : 'Selected district'}
+                    <button type="button" className="fw-spikes-clear" onClick={() => setSelected(-1)}>
+                      {isMn ? 'Бүх хотыг харах' : 'Show the whole city'}
+                    </button>
+                  </>
+                ) : isMn ? (
+                  'Өнөөдөр хамгийн өндөр эрсдэлтэй'
+                ) : (
+                  'Highest risk today'
+                )}
               </p>
               <p className="fw-spikes-name">
                 <span className="truncate">{info.name}</span>
@@ -610,9 +703,18 @@ function makeGlow(): HTMLCanvasElement {
   return c;
 }
 
-/** District outlines on the ground plane, faded out towards the edges, tinted for the highlighted district. */
+/** District outlines on the ground plane, faded out towards the edges; the hovered / selected district gets a crisp outline. */
 function renderGround(
-  s: { w: number; h: number; fit: Fit | null; outlines: { group: number; ring: [number, number][] }[]; palette: Palette; dimGroup: number; tint: string; scene: SpikeScene | null },
+  s: {
+    w: number;
+    h: number;
+    fit: Fit | null;
+    outlines: { group: number; ring: [number, number][] }[];
+    palette: Palette;
+    hoverGroup: number;
+    selGroup: number;
+    scene: SpikeScene | null;
+  },
   dpr: number
 ): HTMLCanvasElement | null {
   if (!s.fit || !s.scene) return null;
@@ -628,20 +730,33 @@ function renderGround(
     ring.forEach(([x, y], i) => (i ? g.lineTo(ox + x * scale, oy + y * scale) : g.moveTo(ox + x * scale, oy + y * scale)));
     g.closePath();
   };
+  g.lineJoin = 'round';
   for (const o of s.outlines) {
-    if (o.group !== s.dimGroup) continue;
+    if (o.group !== s.selGroup && o.group !== s.hoverGroup) continue;
     trace(o.ring);
-    g.globalAlpha = s.palette.dark ? 0.14 : 0.09;
-    g.fillStyle = s.tint;
+    g.fillStyle = s.palette.wash;
     g.fill();
-    g.globalAlpha = 1;
   }
   g.strokeStyle = s.palette.ground;
   g.lineWidth = 1;
-  g.lineJoin = 'round';
   for (const o of s.outlines) {
     trace(o.ring);
     g.stroke();
+  }
+  // Focus outline: lighter for a hover preview, solid for the selection.
+  const focusRings: [number, number, number][] = [
+    [s.hoverGroup, 0.55, 1.5],
+    [s.selGroup, 0.95, 2],
+  ];
+  for (const [grp, alpha, width] of focusRings) {
+    const o = grp >= 0 ? s.outlines.find((x) => x.group === grp) : undefined;
+    if (!o) continue;
+    trace(o.ring);
+    g.globalAlpha = alpha;
+    g.strokeStyle = s.palette.focus;
+    g.lineWidth = width;
+    g.stroke();
+    g.globalAlpha = 1;
   }
   // Fade to nothing towards the edges so the outlines never end on a hard crop.
   const cx = ox;

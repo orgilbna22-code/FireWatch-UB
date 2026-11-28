@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.3.1 — 2026-11-28 · Hero map: picking a district
+
+Picking a district on the hero spike map was unreliable. A test hovering each label showed 3 of 6 selecting a **different** district.
+
+**Causes**
+- Pointer moves over a label also reached the map underneath. There they picked whichever thin spike was nearest, often a neighbouring district's tall spike.
+- Spikes 3 px wide overlap each other, so the "nearest spike" jumped between districts as the mouse moved.
+- The readout followed the hover. Moving the mouse down to "Show on map" passed over other districts and then fell back to the top district, so the button could open a district the user never chose.
+
+**Fixes**
+- **Pick by ground region.** The district under the pointer now comes from its real outline on the ground plane (point-in-polygon, unit-tested). Regions are large and never overlap, so the choice is stable.
+- **Hover and selection are separate.**
+  - Hover previews: an outline on the ground and a small tooltip ("Click to select"). Nothing dims and the readout does not move.
+  - A click, tap or Enter selects: other districts recede, and the readout and its "Show on map" button follow the selection only.
+  - "Show the whole city" clears the selection.
+- **Labels own their pointer events,** so hovering a label can no longer pick what lies beneath it.
+- **Phones:** all 6 districts appear as 44 px buttons in a 2-column grid under the map. No sideways scrolling, and every name fits at 360 px.
+- **Design:** the selected district gets a crisp outline instead of a muddy colour tint. Dimmed districts fade towards the background instead of forming a grey mass. A short hint says how to pick a district.
+
 ## 2.3.0 — 2026-11-28 · Hero spike map
 
 The landing hero visual was a tilted dark slab of evenly sized dots. It had no place names, no legend and no way to tell what it showed. It is now a **spike map** of Ulaanbaatar (the form used by Alasdair Rae's population maps and D3's spike-map example): height is read linearly, so it compares honestly.

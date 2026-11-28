@@ -177,3 +177,35 @@ export function mixHex(a: string, b: string, f: number): string {
   const m = (s: number) => Math.round(ch(pa, s) + (ch(pb, s) - ch(pa, s)) * f);
   return `#${((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1)}`;
 }
+
+/** Ray-casting point-in-polygon on a projected ring. */
+export function pointInRing(x: number, y: number, ring: [number, number][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * District under a pointer (CSS px), by the real district outline on the ground plane — or -1.
+ * Ground regions are large and never overlap, so the answer is stable while the pointer moves;
+ * thin spikes overlap each other and made "the spike nearest the pointer" jump between districts.
+ */
+export function groupAtGround(
+  outlines: { group: number; ring: [number, number][] }[],
+  fit: Fit,
+  px: number,
+  py: number,
+  allowed?: (group: number) => boolean
+): number {
+  const x = (px - fit.ox) / fit.scale;
+  const y = (py - fit.oy) / fit.scale;
+  for (const o of outlines) {
+    if (allowed && !allowed(o.group)) continue;
+    if (pointInRing(x, y, o.ring)) return o.group;
+  }
+  return -1;
+}

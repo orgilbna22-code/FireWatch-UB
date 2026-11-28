@@ -4,6 +4,7 @@ import {
   buildScene,
   CITY_CENTRE,
   fitBounds,
+  groupAtGround,
   hitTest,
   inHeroView,
   mixHex,
@@ -77,4 +78,23 @@ test('inHeroView and mixHex behave at their edges', () => {
   assert.equal(mixHex('#000000', '#ffffff', 0), '#000000');
   assert.equal(mixHex('#000000', '#ffffff', 1), '#ffffff');
   assert.equal(mixHex('#102030', '#102030', 0.5), '#102030');
+});
+
+test('groupAtGround picks the district whose real outline is under the pointer, and -1 outside', () => {
+  const sq = (w: number, s: number, e: number, n: number): [number, number][] =>
+    [[w, s], [e, s], [e, n], [w, n]].map(([lng, lat]) => projectGround(lng, lat));
+  const outlines = [
+    { group: 0, ring: sq(106.8, 47.85, 106.9, 47.95) },
+    { group: 1, ring: sq(106.9, 47.85, 107.0, 47.95) },
+  ];
+  const fit = { scale: 10, ox: 300, oy: 200 };
+  const at = (lng: number, lat: number) => {
+    const [x, y] = projectGround(lng, lat);
+    return groupAtGround(outlines, fit, fit.ox + x * fit.scale, fit.oy + y * fit.scale);
+  };
+  assert.equal(at(106.85, 47.9), 0);
+  assert.equal(at(106.95, 47.9), 1);
+  assert.equal(at(107.1, 47.9), -1);
+  const [x, y] = projectGround(106.95, 47.9);
+  assert.equal(groupAtGround(outlines, fit, fit.ox + x * fit.scale, fit.oy + y * fit.scale, (g) => g !== 1), -1);
 });

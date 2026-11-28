@@ -912,11 +912,125 @@ html:not(.dark) .text-\[\#72778A\]\/80 {
     animation: none;
   }
 }
-.fw-spikes-label:hover,
-.fw-spikes-label.is-on {
+.fw-spikes-label:hover {
   transform: translateY(-2px);
   border-color: var(--fw-text-2);
 }
+.fw-spikes-label.is-hover {
+  transform: translateY(-2px);
+  border-color: var(--fw-text-2);
+}
+.fw-spikes-label.is-on {
+  border-color: var(--fw-text);
+  box-shadow: 0 0 0 1px var(--fw-text), 0 6px 18px -6px rgba(6, 10, 36, 0.45);
+}
+/* Pointer tooltip: positioned by JS (transform), centred above the cursor via the separate translate property. */
+.fw-spikes-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% calc(-100% - 14px);
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--fw-surface);
+  border: 1px solid var(--fw-border);
+  box-shadow: 0 10px 24px -10px rgba(6, 10, 36, 0.5);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 120ms var(--fw-ease-out);
+  z-index: 2;
+}
+.fw-spikes-tip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fw-text);
+}
+.fw-spikes-tip-hint {
+  font-size: 11px;
+  color: var(--fw-muted);
+}
+.fw-spikes-chips {
+  /* All six districts visible at once on a phone: no hidden, sideways-scrolling options. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 5px;
+}
+.fw-spikes-chip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 5px 0 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--fw-text);
+  background: var(--fw-surface-2);
+  border: 1px solid var(--fw-border);
+  text-align: left;
+  transition: border-color 150ms, background 150ms;
+}
+.fw-spikes-chip-btn .fw-spikes-label-score {
+  min-width: 24px;
+  padding: 0 5px;
+  flex: none;
+}
+.fw-spikes-chip-btn > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-spikes-chip-btn[aria-pressed='true'] {
+  border-color: var(--fw-text);
+  box-shadow: inset 0 0 0 1px var(--fw-text);
+}
+.fw-spikes-chip-btn:focus-visible,
+.fw-spikes-clear:focus-visible {
+  outline: 2px solid var(--fw-text);
+  outline-offset: 2px;
+}
+.fw-spikes-clear {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fw-text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fw-spikes-coach {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fw-text-2);
+  pointer-events: none;
+  animation: fwSpikeLabelIn 420ms var(--fw-ease-out) 1400ms both;
+  transition: opacity 300ms var(--fw-ease-out);
+}
+.fw-spikes-coach.is-gone {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-spikes-coach {
+    animation: none;
+  }
+}
+.fw-spikes-clear:hover {
+  color: var(--fw-text);
+}
+
 .fw-spikes-label:focus-visible {
   outline: 2px solid var(--fw-text);
   outline-offset: 2px;
