@@ -2,7 +2,9 @@ node_modules/
 build/
 dist/
 coverage/
-data/
+# runtime SQLite folder only — anchored: a bare "data/" also matched src/data/,
+# so the baked map data never reached git (Render build failed on Linux)
+/data/
 *.sqlite*
 .aistudio/
 .playwright-cli/
