@@ -218,7 +218,7 @@ export const IncidentHistory: React.FC<IncidentHistoryProps> = ({
                 onClick={onOpenDemoInfo}
                 className="text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded"
               >
-                DEMO DATA
+                {isMn ? 'ЖИШЭЭ ӨГӨГДӨЛ' : 'DEMO DATA'}
               </button>
             </div>
             <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B124D]">
@@ -323,9 +323,9 @@ export const IncidentHistory: React.FC<IncidentHistoryProps> = ({
           
           {/* Left Table (7 cols) */}
           <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#0B124D]/8 shadow-xs">
-            <h3 className="font-editorial text-lg font-bold text-[#0B124D] mb-4">
+            <h2 className="font-editorial text-lg font-bold text-[#0B124D] mb-4">
               {language === 'mn' ? 'Бүртгэгдсэн тохиолдлууд' : 'Incident Log Table'}
-            </h3>
+            </h2>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">

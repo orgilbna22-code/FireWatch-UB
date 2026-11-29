@@ -119,11 +119,11 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
           <div className="lg:col-span-4 space-y-4">
             <div className="bg-white p-6 rounded-2xl border border-[#0B124D]/8 shadow-xs">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-sm text-[#0B124D]">
+                <h2 className="font-bold text-sm text-[#0B124D]">
                   {language === 'mn' ? 'Хүчин зүйлс ба жингийн тохируулга' : 'Factor Weights & Toggles'}
-                </h3>
+                </h2>
                 <span className="text-[11px] font-mono text-[#72778A]">
-                  Dynamic Weight
+                  {language === 'mn' ? 'Жинг өөрчилж болно' : 'Adjustable weights'}
                 </span>
               </div>
 
@@ -149,6 +149,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.incidentHistory && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Түүхэн дуудлагын нягтрал: жин' : 'Historical Incidents weight'}
                       min="0.05"
                       max="0.50"
                       step="0.05"
@@ -182,6 +183,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.populationDensity && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Хүн амын нягтрал: жин' : 'Population Density weight'}
                       min="0.05"
                       max="0.40"
                       step="0.05"
@@ -215,6 +217,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.gerProportion && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Гэр хорооллын халаалт & зуух: жин' : 'Stove & Ger Ratio weight'}
                       min="0.05"
                       max="0.35"
                       step="0.05"
@@ -248,6 +251,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.stationProximity && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Гал унтраах ангийн зай: жин' : 'Station Distance Gap weight'}
                       min="0.05"
                       max="0.30"
                       step="0.05"
@@ -281,6 +285,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.roadAccessibility && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Замын нэвтрэх чадвар: жин' : 'Road Accessibility weight'}
                       min="0.05"
                       max="0.25"
                       step="0.05"
@@ -314,6 +319,7 @@ export const RiskExplorer: React.FC<RiskExplorerProps> = ({
                   {activeFactors.seasonalWeather && (
                     <input
                       type="range"
+                      aria-label={language === 'mn' ? 'Цаг агаар ба улирал: жин' : 'Weather & Seasonality weight'}
                       min="0.05"
                       max="0.25"
                       step="0.05"

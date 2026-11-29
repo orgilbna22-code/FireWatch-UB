@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.2 — 2026-11-29 · Full-site audit
+
+Every one of the 15 pages was walked on the live site: console, broken text, unnamed controls, overflow, English left in the Mongolian interface, then Lighthouse accessibility on each.
+
+- **An action for every risk level.** Australia's fire-danger ratings pair each level with one thing to do ("plan and prepare", "be ready to act"). The hero and the area panel now say what to do under the level word (e.g. Moderate → "Check stoves, chimneys and wiring"). Ours is a MODELLED index, not an official warning, so the actions are prevention only, never evacuation orders.
+- **Contrast (WCAG AA).** In the light theme, brand orange #FF633C text was 2.8:1 on white, teal #12B89A 2.5:1 and red #E93B2F 3.4:1, below the 4.5:1 that small text needs. In the light theme they now render as darker shades. On the app's dark panels the bright originals stay, because they already pass there. White words on orange buttons get a deeper orange (4.6:1). The dark theme is unchanged.
+- **Result:** Lighthouse accessibility is **100 on all 15 pages**. Inner pages scored 87–96 before. The second pass also fixed white on the alert red (4.1:1 → deeper red), grey text on dark dashboard cards, emerald text on light panels, and 75 %-opacity grey hints in the personal plan.
+- **Form names.** 6 weight sliders, 2 personal-plan inputs (the phone field is now `type="tel"`) and 3 selects got accessible names.
+- **Heading order.** Skipped levels fixed on weather, explorer, emergency, incidents, personal, calendar and the admin gate. The map page had no heading at all and now has a screen-reader h1.
+- **Mongolian interface.** Translated the English left in it: "ANALYTICS DASHBOARD", "GOVERNANCE & DATA MANAGEMENT", "Dynamic Weight", "DEMO DATA", "Doc Ref", "DEMO BASELINE / MIXED" and "… MODE" in the fire simulation.
+
 ## 2.3.1 — 2026-11-28 · Hero map: picking a district
 
 Picking a district on the hero spike map was unreliable. A test hovering each label showed 3 of 6 selecting a **different** district.

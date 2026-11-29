@@ -23,9 +23,9 @@ export const AdminDataGate: React.FC<AdminDataGateProps> = ({ language }) => {
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[#0B124D]">
             <Lock className="w-4 h-4 text-[#72778A] shrink-0" />
-            <h4 className="font-bold text-sm">
+            <h3 className="font-bold text-sm">
               {isMn ? 'Өгөгдлийн удирдлага (Идэвхгүй)' : 'Data Management (Unavailable in Static Demo)'}
-            </h4>
+            </h3>
           </div>
           <button
             type="button"
@@ -113,9 +113,9 @@ export const AdminDataGate: React.FC<AdminDataGateProps> = ({ language }) => {
     >
       <div className="flex items-center gap-2 text-[#0B124D]">
         <Lock className="w-4 h-4 text-[#FF633C] shrink-0" />
-        <h4 className="font-bold text-sm">
+        <h3 className="font-bold text-sm">
           {isMn ? 'Өгөгдлийн удирдлага (Админ эрх)' : 'Data Management (Admin Access Required)'}
-        </h4>
+        </h3>
       </div>
       <p className="text-xs text-[#72778A] leading-relaxed">
         {isMn

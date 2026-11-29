@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Box, ChevronUp, Flame, Phone, Share2, Wind, X } from 'lucide-react';
 import type { DistrictData, DistrictWeatherSnapshot, KhorooData, Language, ThreeAxisRiskProfile, ViewMode } from '../../../types';
-import { BADGE_STYLE, RISK_COLORS, RISK_LABEL_EN, RISK_LABEL_MN, type DataBadge } from '../mapTheme';
+import { BADGE_STYLE, RISK_ACTION_EN, RISK_ACTION_MN, RISK_COLORS, RISK_LABEL_EN, RISK_LABEL_MN, type DataBadge } from '../mapTheme';
 import { explainKhorooDrivers, safetyTipsFor } from '../../../utils/riskExplain';
 import { riskLevelFromScore } from '../../../utils/riskEngine';
 import { formatUbStamp } from '../../../utils/ubTime';
@@ -210,6 +210,7 @@ export const AreaPanel: React.FC<Props> = ({
               {isMn ? 'УБ дунджаас' : 'vs UB avg'} <span className="fw-num font-semibold fw-text-2">{delta > 0 ? `+${delta}` : delta}</span>
             </span>
           </p>
+          <p className="text-sm font-semibold fw-text mt-0.5">{isMn ? RISK_ACTION_MN[level] : RISK_ACTION_EN[level]}</p>
           <RiskScaleBar value={score} isMn={isMn} compact className="mt-2" />
         </div>
         <button type="button" onClick={onClose} className="fw-btn fw-icon-btn !w-9 !h-9 !min-h-9 shrink-0" aria-label={isMn ? 'Хаах' : 'Close'}>

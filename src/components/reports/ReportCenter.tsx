@@ -258,6 +258,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({ language }) => {
           <div className="flex items-center gap-2">
             <span className="font-semibold text-[#0B124D]">{isMn ? 'Дүүрэг сонгох:' : 'Target district:'}</span>
             <select
+              aria-label={isMn ? 'Дүүрэг сонгох' : 'Target district'}
               value={selectedDistrictId}
               onChange={(e) => setSelectedDistrictId(e.target.value)}
               className="px-3 py-1.5 rounded-lg border border-[#0B124D]/10 bg-[#F7F8FA] font-medium"
@@ -319,7 +320,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({ language }) => {
               <span className="block font-bold text-[#0B124D]">
                 {language === 'mn' ? 'АНАЛИТИК ТАЙЛАН' : 'ANALYTICAL REPORT'}
               </span>
-              <span>Doc Ref: FW-UB-{selectedYear}-{targetDistrict ? targetDistrict.id.toUpperCase() : 'METRO'}</span>
+              <span>{isMn ? 'Баримтын дугаар' : 'Doc ref'}: FW-UB-{selectedYear}-{targetDistrict ? targetDistrict.id.toUpperCase() : 'CITY'}</span>
               <span className="block mt-0.5">
                 {isMn ? 'Хамтрагч/Нэгж' : 'Pilot Unit'}: {effectivePartner.label}
               </span>
@@ -349,8 +350,12 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({ language }) => {
                   ? `ИМПОРТ (${importedIncidents.length})`
                   : `IMPORTED (${importedIncidents.length})`
                 : datasetMode === 'demo'
-                  ? 'DEMO BASELINE'
-                  : `MIXED (${importedIncidents.length} imported)`}
+                  ? isMn
+                    ? 'ЖИШЭЭ СУУРЬ'
+                    : 'DEMO BASELINE'
+                  : isMn
+                    ? `ХОСОЛСОН (${importedIncidents.length} импорт)`
+                    : `MIXED (${importedIncidents.length} imported)`}
             </span>
           </div>
 

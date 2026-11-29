@@ -584,7 +584,16 @@ input[type='search']::-webkit-search-decoration {
 .bg-\[\#0B124D\],
 .bg-\[\#11166B\],
 .bg-\[\#060A14\],
+.bg-\[\#11192E\],
+.bg-\[\#0b1030\],
+.bg-\[\#0b1020\],
+.bg-\[\#0D1524\],
+.bg-\[\#0D1324\],
+.bg-\[\#0D1220\],
+.bg-slate-800,
 .bg-slate-900,
+.bg-slate-950,
+.bg-black,
 .bg-\[\#E93B2F\],
 .from-\[\#0B124D\] {
   --fw-legacy-muted: #c6cde3;

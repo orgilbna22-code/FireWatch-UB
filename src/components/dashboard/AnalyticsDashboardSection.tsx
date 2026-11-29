@@ -206,11 +206,11 @@ export const AnalyticsDashboardSection: React.FC<AnalyticsDashboardSectionProps>
   }, [live.fireWeatherIndex, live.lastUpdated, live.windSpeedKmh, liveDistricts]);
 
   return (
-    <section aria-label="Analytics Dashboard" className="space-y-3">
+    <section aria-label={isMn ? 'Аналитик самбар' : 'Analytics dashboard'} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono font-bold tracking-widest text-[#FF633C] uppercase block">
-            ANALYTICS DASHBOARD
+            {isMn ? 'Аналитик самбар' : 'Analytics dashboard'}
           </span>
           <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B124D]">
             {isMn ? 'Орон зайн аналитик хянах самбар' : 'Spatial Risk & Infrastructure Analytics'}

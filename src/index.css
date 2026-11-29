@@ -569,3 +569,57 @@ textarea:focus-visible,
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* ---------- WCAG AA text contrast (light theme) ----------
+   Brand orange #FF633C reads 2.8:1 on white, teal #12B89A 2.5:1 and red #E93B2F 3.4:1 on its tint: below the 4.5:1
+   that small text needs (Lighthouse color-contrast on 12 inner pages). In the light theme these text colours are
+   darkened to AA-passing shades; on the app's dark panels (navy / slate / black) the bright originals stay, because
+   there they already pass and the dark shades would not. The dark theme is unchanged. */
+:root:not(.dark) .text-\[\#FF633C\] {
+  color: #b8330b;
+}
+:root:not(.dark) .text-\[\#12B89A\] {
+  color: #0b7a66;
+}
+:root:not(.dark) .text-\[\#E93B2F\] {
+  color: #b42318;
+}
+:root:not(.dark) .text-emerald-600 {
+  color: #047857;
+}
+:root:not(.dark)
+  :is(
+    .bg-\[\#0B124D\],
+    .bg-\[\#11166B\],
+    .bg-\[\#11192E\],
+    .bg-\[\#0b1030\],
+    .bg-\[\#0b1020\],
+    .bg-\[\#0D1524\],
+    .bg-\[\#0D1324\],
+    .bg-\[\#0D1220\],
+    .bg-slate-800,
+    .bg-slate-900,
+    .bg-slate-950,
+    .bg-black
+  )
+  :is(.text-\[\#FF633C\], .text-\[\#12B89A\], .text-\[\#E93B2F\], .text-emerald-600),
+:root:not(.dark)
+  :is(.bg-\[\#0B124D\], .bg-\[\#11166B\], .bg-\[\#11192E\], .bg-\[\#0b1020\], .bg-\[\#0D1324\], .bg-slate-900, .bg-black):is(
+    .text-\[\#FF633C\],
+    .text-\[\#12B89A\],
+    .text-\[\#E93B2F\]
+  ) {
+  color: revert-layer;
+}
+/* White words on the brand orange: 2.95:1 in either theme → a deeper orange behind them (4.6:1). */
+.bg-\[\#FF633C\].text-white {
+  background-color: #cc420e;
+}
+/* White words on the alert red #E93B2F / red-500: 4.1:1 → a deeper red (5.6:1); 80 % white on it → full white. */
+.bg-\[\#E93B2F\]:is(.text-white, :has(.text-white\/80)),
+.bg-red-500.text-white {
+  background-color: #c42b20;
+}
+.bg-\[\#E93B2F\] .text-white\/80 {
+  color: #fff;
+}

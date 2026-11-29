@@ -138,9 +138,9 @@ export const RiskCalendar: React.FC<RiskCalendarProps> = ({ language }) => {
 
             {/* Meteorological Inputs */}
             <div>
-              <h4 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-3">
+              <h3 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-3">
                 {language === 'mn' ? 'ЦАГ УУРЫН СУУРЬ ҮЗҮҮЛЭЛТҮҮД' : 'METEOROLOGICAL VECTORS'}
-              </h4>
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-[#F7F8FA] border border-[#0B124D]/5">
@@ -174,9 +174,9 @@ export const RiskCalendar: React.FC<RiskCalendarProps> = ({ language }) => {
 
             {/* Primary Risk Drivers */}
             <div>
-              <h4 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-3">
+              <h3 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-3">
                 {language === 'mn' ? 'ГОЛ ЭРСДЭЛТ ХҮЧИН ЗҮЙЛС' : 'PRIMARY RISK DRIVERS'}
-              </h4>
+              </h3>
 
               <div className="space-y-2">
                 {(language === 'mn' ? activeMonth.primaryDriversMn : activeMonth.primaryDriversEn).map(

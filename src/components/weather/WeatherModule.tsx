@@ -272,9 +272,9 @@ export const WeatherModule: React.FC<WeatherModuleProps> = ({ language }) => {
         {upcoming.length > 0 && (
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#0B124D]/8 shadow-xs">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#0B124D]">
+              <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#0B124D]">
                 {isMn ? '7 хоногийн урьдчилсан төлөв' : '7-day outlook'}
-              </h3>
+              </h2>
               <span className="text-[10px] font-mono text-[#72778A]">
                 Open-Meteo · Asia/Ulaanbaatar
               </span>

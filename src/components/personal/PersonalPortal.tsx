@@ -611,9 +611,9 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#FF633C] font-bold block mb-1">
                     {isMn ? 'АЛХАМ 1' : 'STEP 1'}
                   </span>
-                  <h3 className="font-editorial text-2xl font-bold text-[#0B124D]">
+                  <h2 className="font-editorial text-2xl font-bold text-[#0B124D]">
                     {language === 'mn' ? 'Таны хувийн амьдардаг байршил' : 'Your Residential Location'}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-[#72778A] mt-1">
                     {language === 'mn'
                       ? 'Оршин суугаа дүүрэг болон хороогоо сонгосноор тухайн орчны бодит өгөгдөл холбогдоно.'
@@ -627,6 +627,7 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                       {isMn ? 'Дүүрэг:' : 'District:'}
                     </label>
                     <select
+                      aria-label={isMn ? 'Дүүрэг' : 'District'}
                       value={districtId}
                       onChange={(e) => {
                         setDistrictId(e.target.value);
@@ -650,6 +651,7 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                       {isMn ? 'Хороо:' : 'Khoroo:'}
                     </label>
                     <select
+                      aria-label={isMn ? 'Хороо' : 'Khoroo'}
                       value={khorooNumber}
                       onChange={(e) => setKhorooNumber(Number(e.target.value))}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.1] bg-[#F7F8FA] text-xs font-semibold text-[#0B124D] focus:outline-none focus:ring-2 focus:ring-[#FF633C]"
@@ -808,14 +810,14 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                     className={`w-full text-left p-4 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
                       hasSmokeDetector
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#72778A]'
+                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#555D72]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">🚨</span>
                       <div>
                         <span>{isMn ? 'Утаа мэдрэгчтэй' : 'Smoke detector'}</span>
-                        <span className="text-[10px] block opacity-75 font-normal">
+                        <span className="text-[10px] block font-normal">
                           {isMn ? 'Индексийг 8 оноо бууруулна' : 'Reduces index by 8 pts'}
                         </span>
                       </div>
@@ -830,14 +832,14 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                     className={`w-full text-left p-4 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
                       hasFireExtinguisher
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#72778A]'
+                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#555D72]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">🧯</span>
                       <div>
                         <span>{isMn ? 'Гал унтраагууртай' : 'Fire extinguisher'}</span>
-                        <span className="text-[10px] block opacity-75 font-normal">
+                        <span className="text-[10px] block font-normal">
                           {isMn ? 'Индексийг 7 оноо бууруулна' : 'Reduces index by 7 pts'}
                         </span>
                       </div>
@@ -852,14 +854,14 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                     className={`w-full text-left p-4 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
                       hasChildren
                         ? 'bg-orange-50 border-orange-200 text-[#0B124D] font-bold'
-                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#72778A]'
+                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#555D72]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">👶</span>
                       <div>
                         <span>{isMn ? '0-7 насны бага хүүхэдтэй' : 'Child aged 0-7 in the home'}</span>
-                        <span className="text-[10px] block opacity-75 font-normal">
+                        <span className="text-[10px] block font-normal">
                           {isMn ? 'Зуухны хамгаалалт шаардлагатай' : 'Needs a stove guard'}
                         </span>
                       </div>
@@ -874,14 +876,14 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                     className={`w-full text-left p-4 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
                       hasElderly
                         ? 'bg-orange-50 border-orange-200 text-[#0B124D] font-bold'
-                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#72778A]'
+                        : 'bg-[#F7F8FA] border-black/[0.06] text-[#555D72]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">👵</span>
                       <div>
                         <span>{isMn ? '65+ насны өндөр настантай' : 'Elder aged 65+ in the home'}</span>
-                        <span className="text-[10px] block opacity-75 font-normal">
+                        <span className="text-[10px] block font-normal">
                           {isMn ? 'Шуурхай аврах төлөвлөгөө хэрэгтэй' : 'Needs an assisted escape plan'}
                         </span>
                       </div>
@@ -1083,6 +1085,7 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                     </span>
                     <input
                       type="text"
+                      aria-label={isMn ? 'Гэр бүлийн уулзах цэг' : 'Family meeting point'}
                       value={customMeetingPoint}
                       onChange={(e) => setCustomMeetingPoint(e.target.value)}
                       className="w-full mt-1 px-3 py-1.5 bg-white border border-black/[0.08] rounded-xl text-xs font-semibold text-[#0B124D] focus:outline-none focus:ring-1 focus:ring-[#FF633C]"
@@ -1094,7 +1097,9 @@ export const PersonalPortal: React.FC<PersonalPortalProps> = ({
                       {isMn ? 'Яаралтай холбоо барих утас:' : 'Emergency contact:'}
                     </span>
                     <input
-                      type="text"
+                      type="tel"
+                      inputMode="tel"
+                      aria-label={isMn ? 'Яаралтай холбоо барих утас' : 'Emergency contact phone'}
                       value={emergencyPhone}
                       onChange={(e) => handleEmergencyPhoneChange(e.target.value)}
                       className="w-full mt-1 px-3 py-1.5 bg-white border border-black/[0.08] rounded-xl text-xs font-semibold text-[#0B124D] focus:outline-none focus:ring-1 focus:ring-[#FF633C]"

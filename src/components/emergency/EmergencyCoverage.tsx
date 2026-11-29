@@ -58,9 +58,9 @@ export const EmergencyCoverage: React.FC<EmergencyCoverageProps> = ({
           
           {/* Station List (5 cols) */}
           <div className="lg:col-span-5 space-y-3">
-            <h3 className="font-editorial text-lg font-bold text-[#0B124D] mb-4">
+            <h2 className="font-editorial text-lg font-bold text-[#0B124D] mb-4">
               {language === 'mn' ? 'Нийслэлийн гал түймэр унтраах, аврах ангиуд' : 'Operational Stations List'}
-            </h3>
+            </h2>
 
             {UB_FIRE_STATIONS.map((sta) => {
               const isSelected = sta.id === selectedStation.id;
@@ -91,9 +91,9 @@ export const EmergencyCoverage: React.FC<EmergencyCoverageProps> = ({
                       {(language === 'mn' ? 'Радиус:' : 'Radius:')} ~{sta.coverageRadiusKm} {unitKm(language === 'mn')}
                     </span>
                   </div>
-                  <h4 className="font-bold text-sm text-[#0B124D] mb-1">
+                  <h3 className="font-bold text-sm text-[#0B124D] mb-1">
                     {language === 'mn' ? sta.nameMn : sta.nameEn}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-[#72778A] truncate">
                     {language === 'mn' ? sta.addressMn : sta.addressEn}
                   </p>
@@ -158,9 +158,9 @@ export const EmergencyCoverage: React.FC<EmergencyCoverageProps> = ({
 
             {/* Serving Districts */}
             <div>
-              <h4 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-2">
+              <h3 className="font-mono text-xs font-bold text-[#0B124D] uppercase tracking-wider mb-2">
                 {language === 'mn' ? 'ҮЙЛЧЛЭХ БҮС & ХАРИУЦАХ ДҮҮРГҮҮД' : 'ASSIGNED DISTRICT CORRIDORS'}
-              </h4>
+              </h3>
               <div className="flex flex-wrap gap-2">
                 {(language === 'mn' ? selectedStation.servingDistrictsMn : selectedStation.servingDistrictsEn).map(
                   (d, i) => (

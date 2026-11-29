@@ -8,7 +8,7 @@ import { useCountUp } from '../../hooks/useCountUp';
 import { safetyTipsFor } from '../../utils/riskExplain';
 import { riskLevelFromScore } from '../../utils/riskEngine';
 import { formatUbStamp, getUbDateIso } from '../../utils/ubTime';
-import { BADGE_STYLE, RISK_COLORS, RISK_LABEL_EN, RISK_LABEL_MN, type DataBadge } from '../map/mapTheme';
+import { BADGE_STYLE, RISK_ACTION_EN, RISK_ACTION_MN, RISK_COLORS, RISK_LABEL_EN, RISK_LABEL_MN, type DataBadge } from '../map/mapTheme';
 import { UB_DISTRICTS, UB_FIRE_STATIONS } from '../../data/ubGeoData';
 import { FlameMark } from '../brand/FlameMark';
 import { RiskScaleBar } from '../common/RiskScaleBar';
@@ -98,6 +98,7 @@ export const HomeV3: React.FC<Props> = ({ language, onSelectTab, onMapCommand, o
               <span className="inline-flex px-3 py-1 rounded-full text-sm font-bold text-white" style={{ background: RISK_COLORS[level] }}>
                 {isMn ? RISK_LABEL_MN[level] : RISK_LABEL_EN[level]}
               </span>
+              <p className="text-sm font-semibold fw-text">{isMn ? RISK_ACTION_MN[level] : RISK_ACTION_EN[level]}</p>
               <p className="text-sm fw-text-2 fw-num">
                 {live.tempCelsius}° · {Math.round(live.windSpeedKmh)} {isMn ? 'км/ц' : 'km/h'} · RH {live.humidityPercent}%
               </p>

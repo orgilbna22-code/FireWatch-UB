@@ -498,7 +498,7 @@ export default function App() {
               <div className="p-4 sm:p-8 max-w-5xl mx-auto my-4 sm:my-8 space-y-6">
                 <div className="bg-white p-6 sm:p-8 rounded-3xl border border-black/[0.06] shadow-xl space-y-6">
                   <span className="text-xs font-mono font-bold text-[#FF633C] uppercase tracking-wider block">
-                    GOVERNANCE &amp; DATA MANAGEMENT
+                    {language === 'mn' ? 'Өгөгдлийн засаглал' : 'Governance & data management'}
                   </span>
                   <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B124D]">
                     {language === 'mn' ? 'Өгөгдлийн эх сурвалж ба удирдлага' : 'Data Governance & Management'}

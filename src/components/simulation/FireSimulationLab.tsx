@@ -143,7 +143,11 @@ export const FireSimulationLab: React.FC<FireSimulationLabProps> = ({
 
             <div className="z-10 w-full flex items-center justify-between text-[11px] font-mono text-white/60">
               <span>LIVE RENDER</span>
-              <span className="text-[#FF633C] font-bold uppercase">{flameIntensity} MODE</span>
+              <span className="text-[#FF633C] font-bold uppercase">
+                {language === 'mn'
+                  ? { low: 'Бага дөл', moderate: 'Дунд дөл', high: 'Хүчтэй дөл', extreme: 'Онцгой хүчтэй дөл' }[flameIntensity]
+                  : `${flameIntensity} flames`}
+              </span>
             </div>
 
             {/* Canvas Animated Fire */}

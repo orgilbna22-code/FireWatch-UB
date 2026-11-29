@@ -436,6 +436,7 @@ export const RiskMap: React.FC<RiskMapProps> = ({ language, viewMode, selectedDi
 
   return (
     <div className="relative w-full h-[calc(100dvh-54px-64px)] lg:h-[calc(100dvh-65px)] overflow-hidden bg-[#0b1020] select-none" data-testid="risk-map">
+      <h1 className="sr-only">{isMn ? 'Улаанбаатарын галын эрсдэлийн газрын зураг' : 'Ulaanbaatar fire-risk map'}</h1>
       {/* MapLibre's CSS forces position:relative on its container, so size it via a wrapper. */}
       <div className="absolute inset-0">
         <div ref={containerRef} className="w-full h-full" aria-label={isMn ? 'Улаанбаатарын галын эрсдэлийн газрын зураг' : 'Ulaanbaatar fire-risk map'} role="region" />

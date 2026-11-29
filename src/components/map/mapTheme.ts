@@ -28,6 +28,25 @@ export const RISK_LABEL_EN: Record<RiskLevel, string> = {
   very_high: 'Very high',
 };
 
+/**
+ * One plain action per level, the way national fire-danger ratings pair each level with what to do
+ * (e.g. Australia's AFDRS: "plan and prepare", "be ready to act"). Ours is a MODELLED index, not an
+ * official warning, so the actions are prevention only — never evacuation orders.
+ */
+export const RISK_ACTION_MN: Record<RiskLevel, string> = {
+  low: 'Өдөр тутмын галын аюулгүй байдлаа сахь',
+  moderate: 'Зуух, яндан, цахилгаанаа шалга',
+  high: 'Галтай болгоомжтой бай, бэлэн бай',
+  very_high: 'Задгай гал бүү гарга, 101-ийг санаж яв',
+};
+
+export const RISK_ACTION_EN: Record<RiskLevel, string> = {
+  low: 'Keep up everyday fire safety',
+  moderate: 'Check stoves, chimneys and wiring',
+  high: 'Be careful with fire and be ready to act',
+  very_high: 'No open fires; keep 101 in mind',
+};
+
 /** MapLibre `step` expression on a numeric 0–100 `score` property. */
 export const riskColorExpression = (prop = 'score') =>
   [
