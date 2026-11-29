@@ -38,4 +38,4 @@ Decisions below depend on operational information, legal approvals, domain agenc
   1. Is a single `ADMIN_TOKEN` Bearer secret enough for pilot trials, or do Fire Command staff need named multi-user RBAC accounts?
   2. Who owns formal legal sign-off on the public/dispatch disclaimers in `docs/RISK_REGISTER.md` (Category A/B)?
   3. What specific operational views—if any—do UB Police officers (`102`) need in `#police` (traffic diversion corridors, perimeter buffers, hydrant clearance zones)?
-- **Current state:** Single `ADMIN_TOKEN` constant-time Bearer gate is active; `#police` renders an honest scope-unconfirmed placeholder (`PolicePlaceholder.tsx`).
+- **Current state:** Single `ADMIN_TOKEN` constant-time Bearer gate is active; the `#police` placeholder and the Police audience role were removed on 2026-11-29 (an unconfirmed page looked unfinished in presentations); they return only once Police (`102`) confirm real needs.

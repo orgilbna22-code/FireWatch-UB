@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.3 — 2026-11-29 · Police view removed
+
+- **Removed** the "Police" audience role and its `#police` page. Its needs were never confirmed, and the page said so ("temporary page · need unconfirmed"), which looked unfinished in a presentation. The role selector now offers Citizen and Fire command.
+- **Older visits:** a saved "police" role falls back to Citizen, and an old `#police` link opens the home page (unit-tested).
+- **Kept:** the police number 102 still appears in the safety guidance, because it is real information.
+
 ## 2.3.2 — 2026-11-29 · Full-site audit
 
 Every one of the 15 pages was walked on the live site: console, broken text, unnamed controls, overflow, English left in the Mongolian interface, then Lighthouse accessibility on each.

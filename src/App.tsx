@@ -72,13 +72,10 @@ const HowItWorks = lazy(() => import('./components/how/HowItWorks').then((m) => 
 const PresentationTour = lazy(() =>
   import('./components/tour/PresentationTour').then((m) => ({ default: m.PresentationTour }))
 );
-const PolicePlaceholder = lazy(() =>
-  import('./components/police/PolicePlaceholder').then((m) => ({ default: m.PolicePlaceholder }))
-);
 
 const VALID_TABS: ActiveTab[] = [
   'landing', 'overview', 'map', 'explorer', 'districts', 'incidents',
-  'calendar', 'emergency', 'weather', 'safety', 'reports', 'sources', 'personal', 'police', 'how',
+  'calendar', 'emergency', 'weather', 'safety', 'reports', 'sources', 'personal', 'how',
 ];
 
 function getInitialTab(): ActiveTab {
@@ -533,16 +530,6 @@ export default function App() {
               </div>
             )}
 
-            {activeTab === 'police' && (
-              <div className="max-w-[1440px] mx-auto w-full px-2 sm:px-6 py-3 sm:py-5">
-                <div className="rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-[0_24px_60px_-15px_rgba(6,10,36,0.42)] border border-black/10 dark:border-white/10 bg-[#F7F8FA]">
-                  <PolicePlaceholder
-                    language={language}
-                    onSelectTab={setActiveTab}
-                  />
-                </div>
-              </div>
-            )}
         </div>
         </Suspense>
       </main>

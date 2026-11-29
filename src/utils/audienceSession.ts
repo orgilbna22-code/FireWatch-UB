@@ -1,6 +1,6 @@
 import type { ActiveTab } from '../types';
 
-export type AudienceRole = 'citizen' | 'fire_command' | 'police';
+export type AudienceRole = 'citizen' | 'fire_command';
 
 export const AUDIENCE_STORAGE_KEY = 'firewatch_audience_v1';
 
@@ -42,18 +42,6 @@ export const AUDIENCE_PROFILES: Record<AudienceRole, AudienceProfile> = {
     ctaTab: 'districts',
     mainTabs: ['overview', 'map', 'districts', 'reports'],
   },
-  police: {
-    id: 'police',
-    icon: '🚓',
-    labelMn: 'Цагдаа',
-    labelEn: 'Police',
-    promiseMn: 'Ажлын хэрэгцээ батлагдаагүй тул зөвхөн үндсэн зураг, холбоо харагдана.',
-    promiseEn: 'Operational needs unconfirmed — links to core map and contacts.',
-    ctaMn: 'Мэдээлэл ба холбоо',
-    ctaEn: 'Overview & contacts',
-    ctaTab: 'police',
-    mainTabs: ['landing', 'map', 'police', 'safety'],
-  },
 };
 
 export const ALL_TAB_METADATA: Record<
@@ -74,7 +62,6 @@ export const ALL_TAB_METADATA: Record<
   weather: { shortMn: 'Цаг агаар', shortEn: 'Weather', fullMn: 'Цаг агаар ба хуурайшилт', fullEn: 'Live Weather', icon: '🌤️' },
   sources: { shortMn: 'Эх сурвалж', shortEn: 'Sources', fullMn: 'Өгөгдлийн эх сурвалж', fullEn: 'Data Sources & Admin', icon: 'ℹ️' },
   how: { shortMn: 'Яаж ажилладаг', shortEn: 'How it works', fullMn: 'Яаж ажилладаг вэ · Загварын карт', fullEn: 'How it works · Model card', icon: '🧠' },
-  police: { shortMn: 'Цагдаа', shortEn: 'Police', fullMn: 'Цагдаагийн байгууллагын хуудас', fullEn: 'Police Coordination Placeholder', icon: '🚓' },
 };
 
 const ALL_ORDERED_TABS: ActiveTab[] = [
@@ -92,11 +79,11 @@ const ALL_ORDERED_TABS: ActiveTab[] = [
   'weather',
   'how',
   'sources',
-  'police',
 ];
 
+/** A role saved by an older version (e.g. the removed 'police' view) is not a role any more → citizen. */
 export function isAudienceRole(val: unknown): val is AudienceRole {
-  return val === 'citizen' || val === 'fire_command' || val === 'police';
+  return val === 'citizen' || val === 'fire_command';
 }
 
 export function readSavedAudience(): AudienceRole {

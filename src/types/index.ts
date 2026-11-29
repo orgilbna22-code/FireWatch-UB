@@ -15,7 +15,6 @@ export type ActiveTab =
   | 'reports' 
   | 'sources'
   | 'personal'
-  | 'police'
   | 'how';
 
 export type RiskLevel = 'low' | 'moderate' | 'high' | 'very_high';

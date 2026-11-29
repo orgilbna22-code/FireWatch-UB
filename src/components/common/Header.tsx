@@ -152,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-label={isMn ? 'Хэрэглэгчийн төрөл' : 'Audience roles'}
                 className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 top-full mt-1.5 w-60 sm:w-64 bg-white rounded-2xl shadow-xl border border-black/[0.08] p-1.5 z-50"
               >
-                {(['citizen', 'fire_command', 'police'] as AudienceRole[]).map((roleId) => {
+                {(['citizen', 'fire_command'] as AudienceRole[]).map((roleId) => {
                   const prof = AUDIENCE_PROFILES[roleId];
                   const selected = audience === roleId;
                   return (

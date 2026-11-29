@@ -90,7 +90,6 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       items: [
         { id: 'personal' as ActiveTab, label: isMn ? 'Хувийн портал & Орон сууцны аудит' : 'Personal Portal & Audit', icon: '👤', highlight: true },
         { id: 'safety' as ActiveTab, label: isMn ? 'Галын аюулгүй байдлын зөвлөмж' : 'Safety Guidelines & Protocols', icon: '🛡️' },
-        { id: 'police' as ActiveTab, label: isMn ? 'Цагдаагийн хамтын ажиллагаа (түр)' : 'Police Placeholder View', icon: '🚓' },
       ],
     },
   ];
@@ -218,7 +217,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                   {isMn ? 'ТА ХЭН БЭ?' : 'WHO ARE YOU?'}
                 </span>
                 <div className="grid grid-cols-3 gap-1.5">
-                  {(['citizen', 'fire_command', 'police'] as AudienceRole[]).map((roleId) => {
+                  {(['citizen', 'fire_command'] as AudienceRole[]).map((roleId) => {
                     const prof = AUDIENCE_PROFILES[roleId];
                     const selected = audience === roleId;
                     return (
