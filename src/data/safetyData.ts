@@ -24,12 +24,12 @@ export const SAFETY_GUIDES: SafetyGuide[] = [
   {
     id: 'guide-ger',
     topicNumber: '01',
-    titleMn: 'Гэр хороолол, зуух, яндан ба үнс нурмын аюулгүй байдал',
-    titleEn: 'Ger, Stove, Flue Pipe & Hot Ash Safety',
+    titleMn: 'Гэр хороолол: зуух, яндан, үнс ба угаарын хий',
+    titleEn: 'Ger District: Stove, Flue, Hot Ash & Carbon Monoxide',
     summaryMn:
-      'Өвөл болон хаврын халаалтын улиралд гэрийн эсгий бүрээс, яндангийн тусгаарлалт болон халуун үнсний хадгалалтаас үүдэх галаас сэргийлэх үндсэн алхмууд.',
+      'Халаалтын улиралд нэг зуухнаас хоёр аюул гардаг: гал ба угаарын хий. Яндан, үнс, зуухны дэвсгэр болон угаарын хийнээс сэргийлэх үндсэн алхмууд.',
     summaryEn:
-      'Core winter and spring heating-season precautions covering stove clearance, roof flue insulation collars, and sealed metal ash bins.',
+      'One stove, two dangers in the heating season: fire and carbon monoxide. Core steps for the flue, hot ash, the hearth sheet and CO.',
     keySteps: [
       {
         step: 1,
@@ -58,11 +58,20 @@ export const SAFETY_GUIDES: SafetyGuide[] = [
         detailsEn:
           'Install a sheet-metal floor protector extending at least 50 cm in front of the stove door and keep firewood 1+ meter away.',
       },
+      {
+        step: 4,
+        actionMn: 'Угаарын хийнээс сэргийлэх: яндангийн хаалтыг эрт хаахгүй',
+        actionEn: 'Prevent carbon monoxide: never close the flue damper early',
+        detailsMn:
+          'Угаарын хий өнгөгүй, үнэргүй тул мэдрэгдэхгүй. Түлш бүрэн шатаж дуусахаас өмнө яндангийн хаалтыг хаахгүй, яндангаа тогтмол цэвэрлэж, угаарын хийн мэдрэгч суурилуулна. Толгой өвдөх, дотор муухайрах, нойрмоглох шинж илэрвэл бүгдээрээ даруй гадаа цэвэр агаарт гарч, 105 руу залгана.',
+        detailsEn:
+          'Carbon monoxide has no colour or smell. Do not close the flue damper before the fuel has fully burned, clean the chimney regularly and install a CO alarm. If anyone has a headache, nausea or drowsiness, get everyone outside into fresh air at once and call 105.',
+      },
     ],
     criticalRulesMn: [
       'Бага насны хүүхдийг галтай зуухтай гэрт цоожилж орхихгүй байх.',
       'Салхи шуургатай шөнө ил задгай үнс асгахыг хориглоно.',
-      'Нүүрсний угаарын хийн дохиолол (CO detector)-ийн зайг сар бүр шалгах.',
+      'Угаарын хийн болон утааны мэдрэгчийн зайг сар бүр шалгах.',
     ],
     criticalRulesEn: [
       'Never leave young children locked alone inside a heated ger or house.',
@@ -78,7 +87,7 @@ export const SAFETY_GUIDES: SafetyGuide[] = [
     titleMn: 'Цахилгааны хэт ачаалал ба богино холболт',
     titleEn: 'Winter Electrical Load & Short-Circuit Prevention',
     summaryMn:
-      'Хүйтний улиралд цахилгаан халаагуур, олон залгуур (extension) давхарлан ашигласнаас үүсэх утсан шаталтыг зогсоох зөвлөмж.',
+      'Хүйтний улиралд цахилгаан халаагуур, олон залгууртай сунгагч утсыг давхарлан ашигласнаас үүсэх утасны шаталтаас сэргийлэх зөвлөмж.',
     summaryEn:
       'Preventing overloaded extension cords, space-heater fires, and faulty breaker trips during peak winter cold.',
     keySteps: [

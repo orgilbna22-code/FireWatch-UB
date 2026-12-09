@@ -276,7 +276,7 @@ export const WeatherModule: React.FC<WeatherModuleProps> = ({ language }) => {
                 {isMn ? '7 хоногийн урьдчилсан төлөв' : '7-day outlook'}
               </h2>
               <span className="text-[10px] font-mono text-[#72778A]">
-                Open-Meteo · Asia/Ulaanbaatar
+                Open-Meteo · {isMn ? 'Улаанбаатарын цагаар' : 'Ulaanbaatar time'}
               </span>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
