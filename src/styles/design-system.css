@@ -1735,3 +1735,14 @@ html:not(.dark) .text-\[\#72778A\]\/80 {
     inset: -12px -6px;
   }
 }
+
+/* Calm steady state: decorative loops play a few times, then rest. Endless loops kept every
+   frame recompositing the full-page backdrop (measured idle 16 fps with them, 61 fps without). */
+.fw-flame--live .fw-flame-outer,
+.fw-flame--live .fw-flame-mid,
+.fw-flame--live .fw-flame-core,
+.fw-flame--live .fw-flame-glow,
+.fw-flame--live .fw-flame-sparks circle,
+.fw-live-dot {
+  animation-iteration-count: 4;
+}

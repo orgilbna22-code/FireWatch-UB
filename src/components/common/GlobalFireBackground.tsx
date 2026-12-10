@@ -264,10 +264,16 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
       ctx.globalAlpha = 1;
     };
 
-    if (prefersReducedMotion) {
+    // 'soft' (the default) is one still frame: animating this full-viewport layer made every
+    // frame repaint the whole page (measured 22 fps vs 52 fps still). Only 'vivid' moves.
+    if (prefersReducedMotion || !isVivid) {
       drawFrame(0, false);
+      // Resizing clears the canvas (rebuildSize runs first), so paint the still frame again.
+      const redraw = () => drawFrame(0, false);
+      window.addEventListener('resize', redraw);
       return () => {
         window.removeEventListener('resize', rebuildSize);
+        window.removeEventListener('resize', redraw);
       };
     }
 
@@ -345,7 +351,7 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
         >
           <div className="bg-white/98 dark:bg-[#0D1324]/96 px-2.5 sm:px-3 py-1.5 rounded-full border border-black/[0.08] dark:border-white/15 shadow-lg flex items-center gap-1.5 sm:gap-2 text-xs font-sans transition-colors hover:bg-white dark:hover:bg-[#11192E]">
             <span className="flex items-center gap-1 font-bold text-[#0B124D] dark:text-slate-100 text-[10px] sm:text-[11px] whitespace-nowrap">
-              <span className={`w-2 h-2 rounded-full ${isOff ? 'bg-slate-300 dark:bg-slate-600' : 'bg-[#FF633C] animate-pulse'}`} />
+              <span className={`w-2 h-2 rounded-full ${isOff ? 'bg-slate-300 dark:bg-slate-600' : 'bg-[#FF633C]'}`} />
               <span className="hidden sm:inline">{isMn ? '🔥 Арын гал:' : '🔥 Backdrop fire:'}</span>
               <span className="sm:hidden" aria-hidden="true">🔥</span>
             </span>
