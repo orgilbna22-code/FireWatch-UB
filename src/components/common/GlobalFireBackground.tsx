@@ -91,6 +91,8 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
   }, []);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Still frame as an image, so the backdrop is ONE composited layer (scrolling cost).
+  const [still, setStill] = useState<string | null>(null);
 
   const [isCompactViewport, setIsCompactViewport] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
@@ -266,14 +268,30 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
 
     // 'soft' (the default) is one still frame: animating this full-viewport layer made every
     // frame repaint the whole page (measured 22 fps vs 52 fps still). Only 'vivid' moves.
+    // The still frame becomes a CSS background image and the canvas is hidden: one fixed layer
+    // instead of three made scrolling about twice as smooth on software/weak-GPU compositing.
     if (prefersReducedMotion || !isVivid) {
-      drawFrame(0, false);
+      const paintStill = () => {
+        drawFrame(0, false);
+        try {
+          setStill(canvas.toDataURL('image/png'));
+        } catch {
+          setStill(null);
+        }
+      };
+      paintStill();
       // Resizing clears the canvas (rebuildSize runs first), so paint the still frame again.
-      const redraw = () => drawFrame(0, false);
-      window.addEventListener('resize', redraw);
+      let resizeTimer = 0;
+      const onResize = () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(paintStill, 200);
+      };
+      window.addEventListener('resize', onResize);
       return () => {
+        window.clearTimeout(resizeTimer);
         window.removeEventListener('resize', rebuildSize);
-        window.removeEventListener('resize', redraw);
+        window.removeEventListener('resize', onResize);
+        setStill(null);
       };
     }
 
@@ -316,28 +334,26 @@ export const GlobalFireBackground: React.FC<GlobalFireBackgroundProps> = ({
           data-bg-mode={mode}
           className="fire-ambient-bg fixed inset-0 z-0 print:hidden pointer-events-none overflow-hidden select-none"
           style={{
-            background:
+            // One element paints it all, top to bottom: still frame, warm hearth glows, night sky.
+            background: [
+              still ? `url(${still}) center / 100% 100% no-repeat` : null,
+              mode === 'vivid'
+                ? 'radial-gradient(ellipse 85% 48% at 50% 100%, rgba(255,99,60,0.42) 0%, rgba(233,59,47,0.18) 45%, rgba(11,18,77,0) 80%), radial-gradient(circle at 14% 22%, rgba(255,112,56,0.16) 0%, rgba(11,18,77,0) 48%), radial-gradient(circle at 86% 64%, rgba(233,59,47,0.14) 0%, rgba(11,18,77,0) 44%)'
+                : 'radial-gradient(ellipse 82% 44% at 50% 100%, rgba(255,99,60,0.28) 0%, rgba(233,59,47,0.11) 44%, rgba(11,18,77,0) 78%), radial-gradient(circle at 14% 22%, rgba(255,112,56,0.11) 0%, rgba(11,18,77,0) 46%)',
               mode === 'vivid'
                 ? 'linear-gradient(175deg, #070B2A 0%, #12123B 38%, #281128 72%, #3D1418 100%)'
                 : 'linear-gradient(175deg, #070B28 0%, #0D1442 44%, #1A1333 76%, #28121E 100%)',
+            ]
+              .filter(Boolean)
+              .join(', '),
           }}
           aria-hidden="true"
         >
-          {/* Pure GPU-composited warm hearth radial glows (zero blur filters) */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                mode === 'vivid'
-                  ? 'radial-gradient(ellipse 85% 48% at 50% 100%, rgba(255,99,60,0.42) 0%, rgba(233,59,47,0.18) 45%, rgba(11,18,77,0) 80%), radial-gradient(circle at 14% 22%, rgba(255,112,56,0.16) 0%, rgba(11,18,77,0) 48%), radial-gradient(circle at 86% 64%, rgba(233,59,47,0.14) 0%, rgba(11,18,77,0) 44%)'
-                  : 'radial-gradient(ellipse 82% 44% at 50% 100%, rgba(255,99,60,0.28) 0%, rgba(233,59,47,0.11) 44%, rgba(11,18,77,0) 78%), radial-gradient(circle at 14% 22%, rgba(255,112,56,0.11) 0%, rgba(11,18,77,0) 46%)',
-            }}
-          />
-
           <canvas
             ref={canvasRef}
             data-decorative="true"
             className="absolute inset-0 w-full h-full pointer-events-none"
+            style={still ? { display: 'none' } : undefined}
           />
         </div>
       )}
