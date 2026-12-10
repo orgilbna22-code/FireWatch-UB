@@ -128,8 +128,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept other API calls or Vite dev modules
+  // Never intercept other API calls or Vite dev modules, nor the standalone parents page
+  // (/eh.html): its navigation would otherwise be stored as the app's offline '/index.html'.
   if (
+    url.pathname === '/eh.html' ||
+    url.pathname.startsWith('/eh/') ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/src/') ||
     url.pathname.startsWith('/node_modules/') ||
